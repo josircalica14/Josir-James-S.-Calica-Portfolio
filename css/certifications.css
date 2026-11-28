@@ -26,9 +26,9 @@ body.light-mode .certifications__eyebrow {
 }
 
 .certifications__title {
-    font-family: 'CardHeaderFont', sans-serif;
+    font-family: 'NavBarFont', sans-serif;
     font-weight: normal;
-    font-size: 2.2rem;
+    font-size: var(--section-title-size);
     margin: 0.55rem 0 0.45rem;
     color: var(--dark-text-primary);
 }
@@ -102,6 +102,9 @@ body.light-mode .certifications__subtitle::after {
     transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1), 
                 border-color 0.35s ease,
                 box-shadow 0.35s ease;
+    /* the credential pages' back link targets this card by id — leave room for
+       the fixed nav when the browser jumps to the anchor */
+    scroll-margin-top: calc(var(--nav-top-spacing, 0.6rem) + 7.5rem);
 }
 
 .cert-card:hover {
@@ -147,6 +150,13 @@ body.light-mode .certifications__subtitle::after {
     border: 0;
     border-radius: 0.75rem;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), 0 2px 5px rgba(0, 0, 0, 0.25);
+}
+
+/* Credly badges — some source files bake their rounding into the artwork
+   (Cisco: ~9.5% of the width), others ship square corners (IBM). One radius
+   here gives every issuer's badge the same silhouette. */
+.cert-card__image img.cert-card__badge {
+    border-radius: 9.5%;
 }
 
 /* Slightly larger image area for the framed certificate/badge previews */

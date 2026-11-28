@@ -67,6 +67,10 @@ html {
     --brand-primary: #22cdda;
     --brand-primary-dark: #004fd2;
     --accent-glow: rgba(34, 205, 218, 0.6);
+
+    /* One size for every section heading. The sections had drifted to 48px,
+       41px and 35px across two families; this is the shared scale. */
+    --section-title-size: clamp(2.1rem, 4.2vw, 3.25rem);
     
     /* Theme colors */
     --dark-bg-primary: #242424;
@@ -530,6 +534,9 @@ body {
     margin: 0;
     padding: 0;
     overflow-x: hidden;
+    /* Safety net: anything not given a face of its own inherits the site's
+       rather than falling back to the browser's Times New Roman. */
+    font-family: 'NavBarFont', sans-serif;
     transition: background-color 0.3s ease, color 0.3s ease;
     cursor: default;
     animation: pageFadeIn 0.5s ease forwards;
@@ -540,13 +547,92 @@ body {
     to   { opacity: 1; }
 }
 
-/* Prevent text selection on interactive/decorative elements only — NOT globally,
-   as -webkit-user-select: none on * blocks scroll on iOS Safari */
-img, svg, canvas, .nav, .mobile-logo, .mobile-burger, .hero-title,
-.carousel__slide, .card, .ba__handle, .ba__divider, .ba__label {
+/* Text selection is off across the site: the pages are a portfolio, nothing on
+   them is meant to be selected, and dragging over artwork or panels used to
+   leave blue highlight blocks and a text caret behind. Set on body rather
+   than * so iOS scrolling keeps working; real fields opt back in below. */
+body {
     -webkit-user-select: none;
     -moz-user-select: none;
     user-select: none;
+}
+
+/* ═══ Browser surfaces ═══
+   The parts no design draws still ship with the page: the keyboard focus ring,
+   the scrollbar and the caret. Left to defaults they belong to no design
+   system, and an invisible focus ring is a real accessibility defect. */
+:focus-visible {
+    outline: 2px solid var(--brand-primary);
+    outline-offset: 3px;
+}
+
+body.light-mode :focus-visible {
+    outline-color: var(--brand-primary-dark);
+}
+
+html {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+
+body.light-mode {
+    scrollbar-color: rgba(0, 0, 0, 0.26) transparent;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.34);
+    background-clip: padding-box;
+}
+
+body.light-mode ::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.22);
+    background-clip: padding-box;
+}
+
+body.light-mode ::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.36);
+    background-clip: padding-box;
+}
+
+input,
+textarea,
+select {
+    caret-color: var(--brand-primary);
+    /* Form controls don't inherit type; left alone they render in Arial inside
+       a page set in the site's own faces. */
+    font-family: inherit;
+}
+
+body.light-mode input,
+body.light-mode textarea,
+body.light-mode select {
+    caret-color: var(--brand-primary-dark);
+}
+
+input,
+textarea,
+select,
+[contenteditable="true"] {
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    user-select: text;
+    cursor: auto;
 }
 
 body.dark-mode {
@@ -1730,7 +1816,8 @@ body.light-mode .fp-dot-beacon {
 
 .features-projects__title {
     font-family: 'NavBarFont', sans-serif;
-    font-size: clamp(2rem, 5vw, 3rem);
+    font-size: var(--section-title-size);
+    font-weight: normal;
     text-align: center;
     margin-bottom: var(--spacing-xl);
     color: var(--dark-text-primary);

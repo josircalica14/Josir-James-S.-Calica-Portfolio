@@ -103,7 +103,7 @@
 .about-section__title {
     font-family: 'NavBarFont', sans-serif;
     font-weight: normal;
-    font-size: clamp(2.3rem, 4.2vw, 3.4rem);
+    font-size: var(--section-title-size);
     line-height: 1.12;
     margin-bottom: 1.5rem;
     color: var(--text-color);

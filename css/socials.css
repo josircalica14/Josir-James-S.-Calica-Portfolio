@@ -41,9 +41,9 @@
 }
 
 .socials__title {
-    font-family: 'CardHeaderFont', sans-serif;
+    font-family: 'NavBarFont', sans-serif;
     font-weight: normal;
-    font-size: 2.2rem;
+    font-size: var(--section-title-size);
     margin: .55rem 0 .45rem;
     color: var(--dark-text-primary);
 }
