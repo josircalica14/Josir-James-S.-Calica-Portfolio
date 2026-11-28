@@ -107,8 +107,11 @@ body.light-mode .cert-viewer__canvas-wrap {
     border: 1px solid rgba(255, 255, 255, 0.07);
 }
 
-/* covers both <canvas> and <img> fallback */
-img.cert-viewer__page {
+/* Covers both <canvas> and <img> fallback: an explicit width plus auto height
+   keeps the certificate's own aspect ratio. Without this a canvas whose height
+   is set inline gets narrowed by max-width and ends up vertically stretched. */
+img.cert-viewer__page,
+canvas.cert-viewer__page {
     height: auto;
 }
 

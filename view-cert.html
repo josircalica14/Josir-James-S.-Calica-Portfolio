@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Certificate Viewer | Josir James S. Calica</title>
     <link rel="stylesheet" href="style.css?v=19">
-    <link rel="stylesheet" href="css/view-cert.css?v=2">
+    <link rel="stylesheet" href="css/view-cert.css?v=3">
     <link rel="stylesheet" href="theme-toggle.css">
     <script>
         (function() {
@@ -169,17 +169,26 @@
                     dl.hidden = false;
 
                     const renderPage = (num) => pdf.getPage(num).then(page => {
-                        const dpr      = Math.min(window.devicePixelRatio || 1, 2);
-                        const baseVp   = page.getViewport({ scale: 1 });
-                        const scale    = (wrap.clientWidth / baseVp.width) * dpr;
-                        const viewport = page.getViewport({ scale });
+                        const dpr    = Math.min(window.devicePixelRatio || 1, 2);
+                        const baseVp = page.getViewport({ scale: 1 });
+
+                        // Render for the width the page is actually drawn at, not the
+                        // wrapper's: .cert-viewer__page caps the display at 960px, so
+                        // rendering to the full wrapper and then letting CSS narrow the
+                        // canvas squeezes it — which showed up as a vertically stretched
+                        // certificate on GitHub Pages, where the window is wide.
+                        const styles   = getComputedStyle(wrap);
+                        const contentW = wrap.clientWidth
+                            - parseFloat(styles.paddingLeft) - parseFloat(styles.paddingRight);
+                        const cssW     = Math.max(1, Math.min(contentW || wrap.clientWidth, 960));
+                        const viewport = page.getViewport({ scale: (cssW / baseVp.width) * dpr });
 
                         const canvas = document.createElement('canvas');
                         canvas.className = 'cert-viewer__page';
-                        canvas.width  = viewport.width;
-                        canvas.height = viewport.height;
-                        canvas.style.width  = (viewport.width  / dpr) + 'px';
-                        canvas.style.height = (viewport.height / dpr) + 'px';
+                        canvas.width  = Math.round(viewport.width);
+                        canvas.height = Math.round(viewport.height);
+                        // No inline width/height: the stylesheet owns the display size and
+                        // height:auto keeps the page's own shape at every window width.
                         wrap.appendChild(canvas);
 
                         return page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
