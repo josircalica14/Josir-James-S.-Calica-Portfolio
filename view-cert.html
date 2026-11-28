@@ -187,8 +187,13 @@
                         canvas.className = 'cert-viewer__page';
                         canvas.width  = Math.round(viewport.width);
                         canvas.height = Math.round(viewport.height);
-                        // No inline width/height: the stylesheet owns the display size and
-                        // height:auto keeps the page's own shape at every window width.
+                        // Shape guards inline, not just in the stylesheet: a browser can
+                        // still be holding an older cached view-cert.css, and without
+                        // height:auto a width cap stretches the page. These two lines make
+                        // the canvas keep its proportions whatever CSS wins.
+                        canvas.style.width  = '100%';
+                        canvas.style.height = 'auto';
+                        canvas.style.aspectRatio = `${Math.round(viewport.width)} / ${Math.round(viewport.height)}`;
                         wrap.appendChild(canvas);
 
                         return page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
