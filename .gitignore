@@ -10,6 +10,12 @@
 .vscode/
 skills-lock.json
 
+# Impeccable design skill and its artifacts — tooling, never shipped
+impeccable/
+.impeccable/
+PRODUCT.md
+DESIGN.md
+
 # Scratch / drafts / documentation
 sample code/
 server.log

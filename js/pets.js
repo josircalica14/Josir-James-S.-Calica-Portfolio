@@ -22,9 +22,9 @@ const SPAWN = [
     ],
   },
   {
-    // The rex is fixed to the viewport and would be clipped by the about
-    // section's overflow:hidden — so it attaches to <body> like the original.
-    section: '.about-section',
+    // The rex is fixed to the viewport, so it hangs off <body> and only uses
+    // the about band as the gate that says this page should have one.
+    section: '.about-band',
     attachTo: 'body',
     position: 'fixed',
     pets: [

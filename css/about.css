@@ -1,996 +1,174 @@
-/* ═══ About Section — A2: 230px photo column · neon gradient seam · corner brackets ═══ */
-.about-section {
-    padding: 7rem 2rem;
-    background-color: var(--background-color);
-    position: relative;
-    overflow: hidden;
-}.about-section__container {
+/* ═══ About Section — statement band ═══
+   The name carries the section at display scale, the claim sits under it in
+   the brand accent, and the portrait is a tall slab tied to the type by a
+   register line. Facts read as a data rail, not a card. */
+
+.about-band {
+    --ab-accent: var(--brand-primary, #22cdda);
+    --ab-ink: var(--dark-text-primary, #e0e0e0);
+    --ab-mut: rgba(224, 224, 224, 0.62);
+    --ab-faint: rgba(224, 224, 224, 0.42);
+    --ab-line: var(--border-color, #333333);
+    --ab-pad-x: clamp(1rem, 3vw, 2rem);
+
     display: grid;
-    grid-template-columns: 230px auto;
-    align-items: center;
-    /* Hug the content so the lockup is truly centered,
-       but never exceed 78% of the viewport (1600px ceiling) */
-    width: fit-content;
-    max-width: min(78%, 1600px);
-    margin-inline: auto;
+    grid-template-columns: minmax(0, 1fr) clamp(240px, 30vw, 400px);
+    gap: clamp(1.5rem, 5vw, 4rem);
+    align-items: stretch;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: clamp(3rem, 7vw, 6rem) var(--ab-pad-x) clamp(3.5rem, 7vw, 6rem);
 }
 
-/* ── Photo column ── */
-.about-section__image-container {
+body.light-mode .about-band {
+    --ab-accent: var(--brand-primary-dark, #004fd2);
+    --ab-ink: var(--light-text-primary, #222222);
+    --ab-mut: rgba(34, 34, 34, 0.64);
+    --ab-faint: rgba(34, 34, 34, 0.46);
+}
+
+.about-band__left {
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: clamp(1.6rem, 4vw, 2.4rem);
+    min-width: 0;
 }
 
-/* Bracket frame: TL/BR corner marks echoing the hero subtitle */
-.about-section__frame {
-    position: relative;
+.about-band .about-band__name {
+    margin: 0;
+    font-family: 'HeroFont', sans-serif;
+    font-weight: 400;
+    font-size: clamp(2.4rem, 6.4vw, 5.6rem);
+    line-height: 0.94;
+    letter-spacing: -0.035em;
+    color: var(--ab-ink);
+    text-wrap: balance;
 }
 
-.about-section__frame::before,
-.about-section__frame::after {
-    content: '';
-    position: absolute;
-    width: 34px;
-    height: 34px;
-    pointer-events: none;
-    transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.5s ease;
-}
-
-.about-section__frame::before {
-    top: -12px;
-    left: -12px;
-    border-top: 3px solid var(--brand-primary);
-    border-left: 3px solid var(--brand-primary);
-    box-shadow: -5px -5px 0 -3px rgba(34, 205, 218, 0.35);
-}
-
-.about-section__frame::after {
-    bottom: -12px;
-    right: -12px;
-    border-bottom: 3px solid var(--brand-primary);
-    border-right: 3px solid var(--brand-primary);
-    box-shadow: 5px 5px 0 -3px rgba(34, 205, 218, 0.35);
-}
-
-/* Brackets breathe outward on hover */
-.about-section__frame:hover::before {
-    transform: translate(-5px, -5px);
-}
-
-.about-section__frame:hover::after {
-    transform: translate(5px, 5px);
-}
-
-.about-section__image {
+/* The claim is the second line of the heading: same voice, brand accent. */
+.about-band__name span {
     display: block;
-    width: 100%;
-    max-width: 230px;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    border-radius: 12px;
-    box-shadow: 0 16px 44px rgba(0, 0, 0, 0.45);
-    transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.6s ease;
+    color: var(--ab-accent);
 }
 
-.about-section__image-container:hover .about-section__image {
-    transform: translateY(-4px);
-    box-shadow: 0 24px 56px rgba(0, 0, 0, 0.55);
-}
-
-/* ── Text column ── */
-.about-section__content {
-    position: relative;
-    padding: 3rem 0 3rem 4.5rem;
-}
-
-/* Neon gradient seam with glow — retired: the corner step lines now carry
-   the section's line language, so the vertical seam is removed. */
-.about-section__content::before {
-    display: none;
-}
-
-.about-section__eyebrow {
-    font-family: 'NavBarFont', sans-serif;
-    font-size: 0.82rem;
-    font-weight: bold;
-    letter-spacing: 0.42em;
-    text-transform: uppercase;
-    color: var(--brand-primary);
-    text-shadow: 0 0 14px rgba(34, 205, 218, 0.55);
-    margin-bottom: 1.2rem;
-}
-
-.about-section__title {
-    font-family: 'NavBarFont', sans-serif;
-    font-weight: normal;
-    font-size: var(--section-title-size);
-    line-height: 1.12;
-    margin-bottom: 1.5rem;
-    color: var(--text-color);
-    text-shadow: 0 2px 30px rgba(0, 0, 0, 0.5);
-}
-
-.about-section__text {
-    font-family: 'NavBarFont', sans-serif;
-    font-size: 1.02rem;
-    line-height: 2;
-    color: var(--text-color);
-    opacity: 0.75;
-    max-width: none;
-    margin-bottom: 2.2rem;
-}
-
-/* Quiet text link — arrow slides, turns cyan on hover */
-.about-section__link {
-    display: inline-flex;
+.about-band__roles {
+    display: flex;
     align-items: center;
-    gap: 0.5rem;
-    text-decoration: none;
-    font-family: 'NavBarFont', sans-serif;
-    font-size: 0.72rem;
+    gap: 0.9rem;
+    flex-wrap: wrap;
+    margin: 1.5rem 0 0;
+    font-family: 'ProjectCardTagsFont', sans-serif;
+    font-size: 0.64rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--text-color);
-    transition: color 0.3s ease;
+    color: var(--ab-mut);
 }
 
-.about-section__link::after {
-    content: '→';
-    transition: transform 0.3s ease;
+.about-band__roles i {
+    display: block;
+    width: 28px;
+    height: 1px;
+    background: var(--ab-accent);
 }
 
-.about-section__link:hover {
-    color: var(--brand-primary);
+.about-band__lede {
+    margin: 1.6rem 0 0;
+    /* Runs the width of the column so it meets the facts rail edge, instead of
+       stopping short and leaving a dead block of white beside the type. */
+    max-width: 68ch;
+    font-family: 'NavBarFont', sans-serif;
+    font-size: clamp(1rem, 0.45vw + 0.85rem, 1.1rem);
+    line-height: 1.75;
+    color: var(--ab-mut);
 }
 
-.about-section__link:hover::after {
-    transform: translateX(3px);
+.about-band__marks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.6rem 2.6rem;
+    margin: 0;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--ab-line);
 }
 
-/* ═══ Responsive ═══ */
-
-/* Large desktop: photo grows, composition fills the width */
-@media (min-width: 1600px) {
-    .about-section__container {
-        grid-template-columns: 280px auto;
-    }
-
-    .about-section__image {
-        max-width: 280px;
-    }
-
-    .about-section__content {
-        padding-left: 5.5rem;
-    }
-
-    .about-section__title {
-        font-size: 3.2rem;
-    }
+.about-mark dt {
+    margin: 0 0 0.35rem;
+    font-family: 'ProjectCardTagsFont', sans-serif;
+    font-size: 0.56rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ab-faint);
 }
 
-/* ≤1050px: stack — photo centered on top, text centered below.
-   Stack kicks in at 1050px so the two-column lockup keeps room to breathe. */
-@media (max-width: 1050px) {
-    .about-section {
-        padding: 5rem 1.5rem;
-    }
-
-    .about-section__container {
-        grid-template-columns: 1fr;
-        width: 100%;
-        gap: 2.5rem;
-    }
-
-    .about-section__image {
-        max-width: 200px;
-    }
-
-    .about-section__frame {
-        margin: 12px; /* room for the overhanging brackets */
-    }
-
-    .about-section__content {
-        padding: 0;
-        text-align: center;
-    }
-
-/* seam is retired */
-
-    .about-section__text {
-        margin-inline: auto;
-    }
+.about-mark dd {
+    margin: 0;
+    font-family: 'NavBarFont', sans-serif;
+    font-size: 0.82rem;
+    line-height: 1.4;
+    color: var(--ab-ink);
 }
 
-/* ≤480px: scale photo and brackets down */
-@media (max-width: 480px) {
-    .about-section {
-        padding: 4rem 1.25rem;
-    }
+.about-band__marks .is-accent { color: var(--ab-accent); }
 
-    .about-section__image {
-        max-width: 170px;
-        border-radius: 10px;
-    }
-
-    .about-section__frame::before,
-    .about-section__frame::after {
-        width: 26px;
-        height: 26px;
-    }
-
-    .about-section__frame::before {
-        top: -9px;
-        left: -9px;
-    }
-
-    .about-section__frame::after {
-        bottom: -9px;
-        right: -9px;
-    }
-
-    .about-section__title {
-        font-size: 1.9rem;
-    }
-
-    .about-section__content {
-        padding: 0;
-    }
+.about-band__cta {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    gap: 0.55rem;
+    margin-top: 1.8rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--ab-line);
+    font-family: 'ProjectCardTagsFont', sans-serif;
+    font-size: 0.64rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ab-ink);
+    text-decoration: none;
+    transition: color var(--transition-normal, 0.35s ease),
+                border-color var(--transition-normal, 0.35s ease);
 }
 
-/* ═══ Light mode ═══ */
-body.light-mode .about-section__title {
-    text-shadow: none; /* crisp ink on cream */
+.about-band__cta:hover,
+.about-band__cta:focus-visible {
+    color: var(--ab-accent);
+    border-bottom-color: var(--ab-accent);
 }
 
-body.light-mode .about-section__eyebrow {
-    color: var(--brand-primary-dark);
-    text-shadow: 0 0 10px rgba(0, 79, 210, 0.3);
+/* Portrait slab — the register line is the only thing joining it to the type,
+   so the image is never framed like a card. */
+.about-band__slab { position: relative; min-height: 340px; }
+
+.about-band__slab img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
-/* Match dark mode's double-line brackets exactly — just in brand blue */
-body.light-mode .about-section__frame::before {
-    border-color: var(--brand-primary-dark);
-    box-shadow: -5px -5px 0 -3px rgba(0, 79, 210, 0.35);
-}
-
-body.light-mode .about-section__frame::after {
-    border-color: var(--brand-primary-dark);
-    box-shadow: 5px 5px 0 -3px rgba(0, 79, 210, 0.35);
-}
-
-/* seam retired in light mode too */
-
-body.light-mode .about-section__image {
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.18);
-}
-
-body.light-mode .about-section__image-container:hover .about-section__image {
-    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.24);
-}
-
-/* ═══ Corner step lines (C6) — stepped 90° polylines at top-left +
-   bottom-right, like circuit traces meeting a knot at each corner pivot.
-   Cyan in dark mode, blue in light mode. Scales down with the viewport. ═══ */
-.about-corners {
-    --ab-c: var(--brand-primary);
-    --ab-c-soft: rgba(34, 205, 218, 0.42);
+.about-band__slab::before {
+    content: '';
     position: absolute;
-    inset: 0;
+    top: 0;
+    bottom: 0;
+    left: calc(-1 * clamp(0.75rem, 2vw, 2rem));
+    width: 1px;
+    background: linear-gradient(var(--ab-accent), transparent 70%);
     pointer-events: none;
-    z-index: 0;
-    /* scale factor steps down on smaller screens via media queries below */
-    --ab-scale: 1;
-}
-
-.ab-step {
-    position: absolute;
-    background: var(--ab-c);
-    opacity: 0.8;
-}
-
-.ab-step--h { height: 2px; }
-.ab-step--v { width: 2px; }
-
-/* Primary (long) segments — 90px at scale 1 */
-.tl-h1 { top: calc(28px * var(--ab-scale)); left: calc(28px * var(--ab-scale)); width: calc(90px * var(--ab-scale)); }
-.tl-v1 { top: calc(28px * var(--ab-scale)); left: calc(28px * var(--ab-scale)); height: calc(90px * var(--ab-scale)); }
-.br-h1 { bottom: calc(28px * var(--ab-scale)); right: calc(28px * var(--ab-scale)); width: calc(90px * var(--ab-scale)); }
-.br-v1 { bottom: calc(28px * var(--ab-scale)); right: calc(28px * var(--ab-scale)); height: calc(90px * var(--ab-scale)); }
-
-/* Echo (short) segments — 52px, softer */
-.tl-h2 { top: calc(46px * var(--ab-scale)); left: calc(28px * var(--ab-scale)); width: calc(52px * var(--ab-scale)); opacity: 0.45; }
-.tl-v2 { top: calc(28px * var(--ab-scale)); left: calc(46px * var(--ab-scale)); height: calc(52px * var(--ab-scale)); opacity: 0.45; }
-.br-h2 { bottom: calc(46px * var(--ab-scale)); right: calc(28px * var(--ab-scale)); width: calc(52px * var(--ab-scale)); opacity: 0.45; }
-.br-v2 { bottom: calc(28px * var(--ab-scale)); right: calc(46px * var(--ab-scale)); height: calc(52px * var(--ab-scale)); opacity: 0.45; }
-
-.ab-knot {
-    position: absolute;
-    width: calc(6px * var(--ab-scale));
-    height: calc(6px * var(--ab-scale));
-    border-radius: 50%;
-    background: var(--ab-c);
-    box-shadow: 0 0 calc(10px * var(--ab-scale)) var(--ab-c-soft);
-}
-
-.ab-knot--tl { top: calc(25px * var(--ab-scale)); left: calc(25px * var(--ab-scale)); }
-.ab-knot--br { bottom: calc(25px * var(--ab-scale)); right: calc(25px * var(--ab-scale)); }
-
-body.light-mode .about-corners {
-    --ab-c: var(--brand-primary-dark);
-    --ab-c-soft: rgba(0, 79, 210, 0.42);
 }
 
 @media (max-width: 900px) {
-    .about-corners { --ab-scale: 0.72; }
+    .about-band { grid-template-columns: minmax(0, 1fr); }
+    .about-band__slab {
+        order: -1;
+        min-height: 0;
+        aspect-ratio: 4 / 3;
+    }
+    .about-band__slab::before { display: none; }
+    .about-band .about-band__name { font-size: clamp(2.2rem, 9vw, 3.2rem); }
 }
 
-@media (max-width: 640px) {
-    .about-corners { --ab-scale: 0.55; }
-}
-
-/* ═══ Reduced motion ═══ */
 @media (prefers-reduced-motion: reduce) {
-    .about-section__frame::before,
-    .about-section__frame::after,
-    .about-section__image,
-    .about-section__link,
-    .about-section__link::after {
-        transition: none;
-    }
+    .about-band__cta { transition: none; }
 }
 
-/* ═══ About variant picker + variant blocks ═══ */
-.about-variant {
-    font-family: 'NavBarFont', sans-serif;
-}
-
-.about-variant__eyebrow {
-    font-size: 0.72rem;
-    font-weight: bold;
-    letter-spacing: 0.32em;
-    text-transform: uppercase;
-    color: var(--brand-primary);
-    text-shadow: 0 0 10px rgba(34, 205, 218, 0.4);
-    margin-bottom: 0.8rem;
-}
-
-.about-variant__chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-    margin: 1.4rem 0;
-}
-
-.about-variant__chip {
-    display: inline-block;
-    padding: 0.32rem 0.7rem;
-    border: 1px solid var(--brand-primary);
-    border-radius: 999px;
-    font-size: 0.7rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--brand-primary);
-    background: rgba(34, 205, 218, 0.08);
-}
-
-body.light-mode .about-variant__chip {
-    border-color: var(--brand-primary-dark);
-    color: var(--brand-primary-dark);
-    background: rgba(0, 79, 210, 0.08);
-}
-
-.about-variant__meta {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0 1.4rem;
-    margin: 1.6rem 0 2rem;
-}
-
-.about-variant__k {
-    display: block;
-    font-size: 0.62rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--brand-primary);
-    opacity: 0.8;
-    margin-bottom: 0.3rem;
-}
-
-.about-variant__v {
-    color: var(--text-color);
-    opacity: 0.9;
-    line-height: 1.5;
-}
-
-.about-variant__open {
-    color: var(--brand-primary);
-    font-weight: bold;
-}
-
-.about-variant__story {
-    display: grid;
-    gap: 1.2rem;
-    margin: 1.4rem 0 2rem;
-}
-
-.about-variant__story-block {
-    padding-left: 1.2rem;
-    border-left: 2px solid var(--brand-primary);
-}
-
-.about-variant__story-label {
-    display: block;
-    font-size: 0.66rem;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-    color: var(--brand-primary);
-    margin-bottom: 0.4rem;
-}
-
-.about-variant__story-text {
-    color: var(--text-color);
-    opacity: 0.85;
-    line-height: 1.7;
-    margin: 0;
-}
-
-.about-variant__stats {
-    display: flex;
-    gap: 1.6rem;
-    margin: 1.6rem 0 2rem;
-}
-
-.about-variant__stat {
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
-}
-
-.about-variant__stat-num {
-    font-family: 'NavBarFont', sans-serif;
-    font-size: 1.6rem;
-    color: var(--brand-primary);
-    text-shadow: 0 0 12px rgba(34, 205, 218, 0.5);
-}
-
-.about-variant__stat-label {
-    font-size: 0.62rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--text-color);
-    opacity: 0.7;
-}
-
-.about-variant-picker {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin: 2rem 0 0;
-    flex-wrap: wrap;
-}
-
-.about-variant-picker__btn {
-    font-family: 'NavBarFont', sans-serif;
-    font-size: 0.7rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--text-color);
-    background: transparent;
-    border: 1px solid var(--brand-primary);
-    border-radius: 999px;
-    padding: 0.32rem 0.85rem;
-    cursor: pointer;
-    transition: color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
-}
-
-.about-variant-picker__btn:hover {
-    color: var(--brand-primary);
-    background: rgba(34, 205, 218, 0.08);
-}
-
-.about-variant-picker__btn--current {
-    background: var(--brand-primary);
-    color: #0b1216;
-    border-color: var(--brand-primary);
-    font-weight: bold;
-}
-
-body.light-mode .about-variant-picker__btn--current {
-    color: #ffffff;
-}
-
-/* keep chip/stat spacing consistent when the picker sits under a short variant */
-#about-variant-a .about-variant__meta,
-#about-variant-b .about-variant__story,
-#about-variant-c .about-variant__stats {
-    margin-bottom: 1.4rem;
-}
-
-/* light mode tweaks for the new variant pieces */
-body.light-mode .about-variant__stat-num {
-    text-shadow: none;
-}
-
-/* ── Option D — split identity halves ── */
-.about-variant__split {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.4rem;
-    margin: 1.4rem 0;
-}
-
-.about-variant__half {
-    padding: 1.2rem 1.3rem;
-    border: 1px solid rgba(34, 205, 218, 0.35);
-    border-radius: 12px;
-    background: rgba(34, 205, 218, 0.05);
-}
-
-body.light-mode .about-variant__half {
-    border-color: rgba(0, 79, 210, 0.35);
-    background: rgba(0, 79, 210, 0.05);}
-
-.about-variant__half-tag {
-    display: block;
-    font-size: 0.64rem;
-    font-weight: bold;
-    letter-spacing: 0.26em;
-    text-transform: uppercase;
-    color: var(--brand-primary);
-    margin-bottom: 0.6rem;
-}
-
-body.light-mode .about-variant__half-tag {
-    color: var(--brand-primary-dark);
-}
-
-.about-variant__half-text {
-    margin: 0;
-    font-size: 0.95rem;
-    line-height: 1.75;
-    color: var(--text-color);
-    opacity: 0.85;
-}
-
-.about-variant__split + * { margin-top: 1.6rem; }
-
-/* ── Option E — career timeline ── */
-.about-variant__timeline {
-    margin: 1.4rem 0 2rem;
-    padding-left: 1.4rem;
-    border-left: 2px solid rgba(34, 205, 218, 0.35);
-}
-
-body.light-mode .about-variant__timeline {
-    border-left-color: rgba(0, 79, 210, 0.35);
-}
-
-.about-variant__timeline-item {
-    position: relative;
-    margin-bottom: 1.1rem;
-}
-
-.about-variant__timeline-item:last-child { margin-bottom: 0; }
-
-.about-variant__timeline-item::before {
-    content: '';
-    position: absolute;
-    left: calc(-1.4rem - 4px);
-    top: 0.45rem;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--brand-primary);
-    box-shadow: 0 0 8px rgba(34, 205, 218, 0.6);
-}
-
-body.light-mode .about-variant__timeline-item::before {
-    background: var(--brand-primary-dark);
-    box-shadow: 0 0 8px rgba(0, 79, 210, 0.5);
-}
-
-.about-variant__tl-year {
-    display: block;
-    font-size: 0.64rem;
-    font-weight: bold;
-    letter-spacing: 0.26em;
-    text-transform: uppercase;
-    color: var(--brand-primary);
-    margin-bottom: 0.25rem;
-}
-
-body.light-mode .about-variant__tl-year {
-    color: var(--brand-primary-dark);
-}
-
-.about-variant__tl-text {
-    margin: 0;
-    font-size: 0.95rem;
-    line-height: 1.7;
-    color: var(--text-color);
-    opacity: 0.85;
-}
-
-/* ── Option F — bio with inline links ── */
-.about-variant__bionav {
-    font-size: 1.02rem;
-    line-height: 2;
-    color: var(--text-color);
-    opacity: 0.85;
-    margin-bottom: 2.2rem;
-}
-
-.about-variant__bionav a {
-    color: var(--brand-primary);
-    text-decoration: underline;
-    text-decoration-color: rgba(34, 205, 218, 0.4);
-    text-underline-offset: 4px;
-    transition: text-decoration-color 0.25s ease;
-}
-
-.about-variant__bionav a:hover {
-    text-decoration-color: var(--brand-primary);
-}
-
-/* ═══════════════════════════════════════════════════════════════════
-   Option G on the real index.html — same design as #about-variant-g in
-   the options preview, keyed off a .about-card wrapper instead of the
-   variant id. Index keeps its "About Me" eyebrow (it sits above the
-   card in the real page's content column).
-
-   Responsive strategy — three consistent regimes:
-   · >1599px   two-column lockup: photo + overlapping card (fixed overlap)
-   · 1051–1599px two-column lockup scales fluidly: photo tracks the viewport,
-     overlap shrinks proportionally, card keeps ≥26ch of readable text
-   · ≤1050px   stacked: photo on top, card below, both centered, tighter type
-     (matches the site-wide base .about-section stack point, so the whole
-     About section changes layout in step across breakpoints)
-   ═══════════════════════════════════════════════════════════════════ */
-.about-section__container:has(.about-card) {
-    grid-template-columns: 440px auto;
-}
-
-.about-section__container:has(.about-card) .about-section__image {
-    max-width: 440px;
-    aspect-ratio: 5 / 7; /* reference-style portrait crop */
-    width: 100%; /* fill the column; max-width caps it */
-}
-
-.about-card {
-    position: relative;
-    z-index: 2; /* card layers on top of the photo where they overlap */
-    max-width: 46rem;
-    margin-left: -7rem; /* pull left over the photo's right edge (photo is layer-wise below) */
-    padding: 2.6rem 3rem;
-    text-align: center;
-    background: #242424; /* fully opaque: the photo must not show through the overlap */
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    border-radius: 20px;
-    box-shadow: 0 26px 60px rgba(0, 0, 0, 0.45);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-}
-
-.about-card .about-section__text {
-    max-width: none; /* full width of the card — no centered column pinch */
-    margin: 0 0 1.15rem;
-    font-size: 0.96rem;
-    line-height: 1.85;
-    opacity: 0.78;
-}
-
-.about-card .about-section__link {
-    margin-top: 0.7rem;
-}
-
-/* ── Glowing corner edges — L-traces following the card's full rounded
-   corners: top-left + bottom-right (projects-page card language) ── */
-.about-card::before,
-.about-card::after {
-    content: '';
-    position: absolute;
-    width: 84px;
-    height: 84px;
-    pointer-events: none;
-    transition: border-color 0.4s ease, filter 0.4s ease;
-}
-
-.about-card::before {
-    top: -1px; /* aligns with the card's outer border edge */
-    left: -1px;
-    border-top: 4px solid #22cdda;
-    border-left: 4px solid #22cdda;
-    border-top-left-radius: 20px; /* matches the card radius, hugs the curve */
-    filter: drop-shadow(0 0 8px rgba(34, 205, 218, 0.6));
-}
-
-.about-card::after {
-    bottom: -1px;
-    right: -1px;
-    border-bottom: 4px solid #22cdda;
-    border-right: 4px solid #22cdda;
-    border-bottom-right-radius: 20px;
-    filter: drop-shadow(0 0 8px rgba(34, 205, 218, 0.6));
-}
-
-/* Hover: same brighten-and-glow the project cards use */
-.about-card:hover::before,
-.about-card:hover::after {
-    border-color: #3ff0b8;
-    filter: drop-shadow(0 0 12px rgba(34, 205, 218, 0.85));
-}
-
-body.light-mode .about-card {
-    background: #ffffff;
-    border-color: rgba(0, 0, 0, 0.07);
-    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.14);
-}
-
-body.light-mode .about-card::before,
-body.light-mode .about-card::after {
-    border-color: var(--brand-primary-dark);
-    filter: drop-shadow(0 0 6px rgba(0, 79, 210, 0.45));
-}
-
-body.light-mode .about-card:hover::before,
-body.light-mode .about-card:hover::after {
-    border-color: var(--brand-primary-dark);
-    filter: drop-shadow(0 0 10px rgba(0, 79, 210, 0.65));
-}
-
-/* mobile: shrink the drop-shadow glow to match the smaller traces */
-@media (max-width: 759px) {
-    .about-card::before,
-    .about-card::after {
-        filter: drop-shadow(0 0 6px rgba(34, 205, 218, 0.6));
-    }
-
-    body.light-mode .about-card::before,
-    body.light-mode .about-card::after {
-        filter: drop-shadow(0 0 5px rgba(0, 79, 210, 0.45));
-    }
-}
-
-@media (min-width: 1600px) {
-    .about-section__container:has(.about-card) {
-        grid-template-columns: 500px auto;
-    }
-
-    .about-section__container:has(.about-card) .about-section__image {
-        max-width: 500px;
-    }
-
-    .about-card {
-        margin-left: -8.5rem;
-    }
-}
-
-/* ── 1051–1599px: the fluid mid-screen regime (single source of truth).
-   Fixed 440px photo + fixed -112px overlap get cramped below ~1200px,
-   so the photo tracks the viewport and the overlap shrinks with it.
-   Card-shorter-than-photo invariant: the 320px photo floor + the 0.92rem
-   text keep the card height under the photo height down to the stack point. ── */
-@media (min-width: 1051px) and (max-width: 1599px) {
-    .about-section__container:has(.about-card) {
-        grid-template-columns: minmax(320px, 34vw) minmax(300px, 1fr);
-    }
-
-    .about-section__container:has(.about-card) .about-section__image {
-        max-width: none;
-    }
-
-    .about-card {
-        margin-left: clamp(-7rem, -8vw, -3rem);
-        padding: 2.2rem clamp(1.6rem, 3vw, 2.6rem);
-    }
-
-    .about-card .about-section__title {
-        font-size: clamp(1.7rem, 3vw, 2.3rem);
-        margin-bottom: 1rem;
-    }
-
-    .about-card .about-section__text {
-        font-size: 0.92rem;
-        line-height: 1.75;
-    }
-}
-
-/* ── Stacked regime: photo above, card below, both centered.
-   Stack point raised to 1050px (user call): mid-size laptops get the
-   comfortable stacked layout instead of the cramped two-column lockup.
-   This matches the base .about-section stack point, so the whole section
-   changes layout in step. Trade-off accepted: the card can run taller than
-   the photo at the top of this range — the card is the message there. ── */
-@media (max-width: 1050px) {
-    .about-section__container:has(.about-card) {
-        grid-template-columns: 1fr;
-    }
-
-    .about-section__container:has(.about-card) .about-section__image {
-        /* viewport-scaled: ~180px on phones up to ~336px at the 1050px stack
-           point (the old width:70% resolved against the shrink-wrapped frame,
-           pinning the photo at a fixed 168px on every stacked screen) */
-        max-width: clamp(180px, 32vw, 340px);
-        width: 100%;
-        margin-inline: auto; /* center inside the frame (frame fills the cell) */
-    }
-
-    /* neutralize the frame's one-sided bracket margin so the photo group
-       centers exactly (12px margin + asymmetric overhang = 9px drift) */
-    .about-section__container:has(.about-card) .about-section__frame {
-        margin: 0;
-    }
-
-    .about-card {
-        margin: 0 auto; /* centered, no side overlap */
-        padding: 2rem 1.5rem;
-    }
-
-    .about-card .about-section__title {
-        font-size: clamp(1.5rem, 6vw, 1.9rem);
-        margin-bottom: 1rem;
-    }
-
-    .about-card .about-section__text {
-        font-size: 0.9rem;
-        line-height: 1.75;
-    }
-
-    /* smaller corner traces so they don't dominate a narrow card */
-    .about-card::before,
-    .about-card::after {
-        width: 56px;
-        height: 56px;
-    }
-}
-
-/* ═══ End Option G on index ═══ */
-
-
-/* ── Option G — floating text card overlapping the photo's right side
-   (reference-image inspired; "below" is layer-wise: card sits on top) ── */
-.about-section__content:has(#about-variant-g:not([hidden])) > .about-section__eyebrow {
-    display: none; /* the card carries the whole message, like the reference */
-}
-
-/* Two columns: photo left, text card right and pulled over the photo edge */
-.about-section__container:has(#about-variant-g:not([hidden])) {
-    grid-template-columns: 440px auto;
-}
-
-.about-section__container:has(#about-variant-g:not([hidden])) .about-section__image {
-    max-width: 440px; /* bigger than the other variants' 230px photo */
-    aspect-ratio: 5 / 7; /* reference-style portrait */
-}
-
-#about-variant-g {
-    position: relative;
-    z-index: 2; /* card layers on top of the photo where they overlap */
-    max-width: 46rem;
-    margin-left: -7rem; /* pull left over the photo's right edge (photo is layer-wise below) */
-    padding: 2.6rem 3rem;
-    text-align: center;
-    background: #242424; /* fully opaque: the photo must not show through the overlap */
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    border-radius: 20px;
-    box-shadow: 0 26px 60px rgba(0, 0, 0, 0.45);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-}
-
-#about-variant-g .about-section__title {
-    font-size: clamp(1.8rem, 3vw, 2.3rem);
-    margin-bottom: 1.3rem;
-}
-
-/* ── G glowing corner edges — borrowed from the projects page cards
-   (cyan bars + glow), shaped as L-traces that follow the card's full rounded
-   corners: top-left + bottom-right ── */
-#about-variant-g::before,
-#about-variant-g::after {
-    content: '';
-    position: absolute;
-    width: 84px;
-    height: 84px;
-    pointer-events: none;
-    transition: border-color 0.4s ease, filter 0.4s ease;
-}
-
-/* Each arm: horizontal run + curve + vertical run around the corner */
-#about-variant-g::before {
-    top: -1px; /* aligns with the card's outer border edge */
-    left: -1px;
-    border-top: 4px solid #22cdda;
-    border-left: 4px solid #22cdda;
-    border-top-left-radius: 20px; /* matches the card radius, hugs the curve */
-    filter: drop-shadow(0 0 8px rgba(34, 205, 218, 0.6));
-}
-
-#about-variant-g::after {
-    bottom: -1px;
-    right: -1px;
-    border-bottom: 4px solid #22cdda;
-    border-right: 4px solid #22cdda;
-    border-bottom-right-radius: 20px;
-    filter: drop-shadow(0 0 8px rgba(34, 205, 218, 0.6));
-}
-
-/* Hover: same brighten-and-glow the project cards use */
-#about-variant-g:hover::before,
-#about-variant-g:hover::after {
-    border-color: #3ff0b8;
-    filter: drop-shadow(0 0 12px rgba(34, 205, 218, 0.85));
-}
-
-body.light-mode #about-variant-g::before,
-body.light-mode #about-variant-g::after {
-    border-color: var(--brand-primary-dark);
-    filter: drop-shadow(0 0 6px rgba(0, 79, 210, 0.45));
-}
-
-body.light-mode #about-variant-g:hover::before,
-body.light-mode #about-variant-g:hover::after {
-    border-color: var(--brand-primary-dark);
-    filter: drop-shadow(0 0 10px rgba(0, 79, 210, 0.65));
-}
-
-.about-variant__journey-text {
-    max-width: 54ch;
-    margin: 0 auto 1.15rem;
-    font-size: 0.96rem;
-    line-height: 1.85;
-    color: var(--text-color);
-    opacity: 0.78;
-}
-
-#about-variant-g .about-section__link {
-    margin-top: 0.7rem;
-}
-
-body.light-mode #about-variant-g {
-    background: #ffffff;
-    border-color: rgba(0, 0, 0, 0.07);
-    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.14);
-}
-
-@media (min-width: 1600px) {
-    .about-section__container:has(#about-variant-g:not([hidden])) {
-        grid-template-columns: 500px auto;
-    }
-
-    .about-section__container:has(#about-variant-g:not([hidden])) .about-section__image {
-        max-width: 500px;
-    }
-
-    #about-variant-g {
-        margin-left: -8.5rem;
-    }
-}
-
-@media (max-width: 1050px) {
-    .about-section__container:has(#about-variant-g:not([hidden])) {
-        grid-template-columns: 1fr;
-    }
-
-    .about-section__container:has(#about-variant-g:not([hidden])) .about-section__image {
-        max-width: clamp(180px, 32vw, 340px); /* match the real page's stacked photo scale */
-    }
-
-    #about-variant-g {
-        margin: 0 auto; /* stacked: card centered, no side overlap */
-    }
-}
-
-@media (max-width: 480px) {
-    .about-section__container:has(#about-variant-g:not([hidden])) .about-section__image {
-        max-width: 190px;
-    }
-
-    #about-variant-g {
-        padding: 2rem 1.4rem;
-    }
-}
-
-@media (max-width: 700px) {
-    .about-variant__split { grid-template-columns: 1fr; }
-}

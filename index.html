@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Cup of Jay - Front-end Developer & Photo Editor Portolio">
     <link rel="stylesheet" href="style.css?v=27">
-    <link rel="stylesheet" href="css/about.css?v=26">
+    <link rel="stylesheet" href="css/about.css?v=28">
     <link rel="stylesheet" href="css/edits.css?v=22">
     <link rel="stylesheet" href="css/socials.css?v=8">
     <link rel="stylesheet" href="css/certifications.css?v=17">
@@ -178,37 +178,26 @@
 
     <hr class="section-separator">
 
-    <!-- About Section â€” A2: photo column + neon seam + corner brackets -->
-    <section class="about-section" data-reveal>
-        <!-- Corner step lines (C6): stepped 90Â° polylines at top-left +
-             bottom-right, echoing the photo frame's corner brackets at
-             section scale. aria-hidden + pointer-events none. -->
-        <div class="about-corners" aria-hidden="true">
-            <span class="ab-step ab-step--h tl-h1"></span>
-            <span class="ab-step ab-step--v tl-v1"></span>
-            <span class="ab-step ab-step--h tl-h2"></span>
-            <span class="ab-step ab-step--v tl-v2"></span>
-            <span class="ab-step ab-step--h br-h1"></span>
-            <span class="ab-step ab-step--v br-v1"></span>
-            <span class="ab-step ab-step--h br-h2"></span>
-            <span class="ab-step ab-step--v br-v2"></span>
-            <span class="ab-knot ab-knot--tl"></span>
-            <span class="ab-knot ab-knot--br"></span>
+    <!-- About Section — statement band: name at display scale, claim in the
+         brand accent, portrait slab tied by a register line, facts as a rail. -->
+    <section class="about-band" data-reveal>
+        <div class="about-band__left">
+            <div class="about-band__type">
+                <h2 class="about-band__name">Josir James S. Calica<span>Builds it, shoots it.</span></h2>
+                <p class="about-band__roles"><i aria-hidden="true"></i>Front-end developer · Photo editor</p>
+                <p class="about-band__lede">Fresh BS Information Technology graduate from Lyceum of San Pedro. I build responsive, user-friendly front-end websites and enjoy turning ideas into functional digital experiences. I also have a passion for photography and photo editing, where I focus on capturing and enhancing the details that bring each image to life. With a mix of technical and creative skills, I enjoy working on projects that combine technology, design, and visual storytelling.</p>
+            </div>
+            <div class="about-band__foot">
+                <dl class="about-band__marks">
+                    <div class="about-mark"><dt>Based in</dt><dd>San Pedro, Laguna</dd></div>
+                    <div class="about-mark"><dt>Focus</dt><dd>Front-end · photo editing</dd></div>
+                    <div class="about-mark"><dt>Status</dt><dd class="is-accent">Open to work</dd></div>
+                </dl>
+                <a class="about-band__cta" href="about.html">Read more <span aria-hidden="true">→</span></a>
+            </div>
         </div>
-        <div class="about-section__container">
-            <div class="about-section__image-container">
-                <div class="about-section__frame">
-                    <img src="./assets/profile_photo/profile-920.jpg" alt="About Me" class="about-section__image" width="920" height="920" loading="lazy" decoding="async">
-                </div>
-            </div>
-            <div class="about-section__content">
-                <!-- Option G layout: solid floating card over the photo, glowing corner traces -->
-                <div class="about-card">
-                    <h2 class="about-section__title">Front-End Web Developer &amp; Photo Editor</h2>
-                    <p class="about-section__text">I am Josir James S. Calica, a fresh graduate of Bachelor of Science in Information Technology with a focus on front-end web development. That also have a passion on Photography and Photo Editing.</p>
-                    <a href="about.html" class="about-section__link">Read More</a>
-                </div>
-            </div>
+        <div class="about-band__slab">
+            <img src="./assets/profile_photo/profile-920.jpg" alt="Portrait of Josir James S. Calica" width="920" height="920" loading="lazy" decoding="async">
         </div>
     </section>
 
