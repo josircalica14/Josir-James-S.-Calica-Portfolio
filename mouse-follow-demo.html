@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mouse-follow options — Cup of Jay</title>
+<style>
+    :root {
+        --cyan: #4fe6ef;
+        --cyan-line: rgba(79, 230, 239, 0.75);
+        --stage-bg: #141414;
+        --stage-ink: #f2f2f2;
+        --stage-muted: #8d8d8d;
+        --stage-border: rgba(255, 255, 255, 0.1);
+        --page-bg: #0d0d0d;
+        --page-ink: #f2f2f2;
+        --page-muted: #9a9a9a;
+    }
+    body.light {
+        --stage-bg: #f9f6ee;
+        --stage-ink: #1f1a16;
+        --stage-muted: #7b7266;
+        --stage-border: rgba(58, 44, 32, 0.12);
+        --page-bg: #efece3;
+        --page-ink: #1f1a16;
+        --page-muted: #6f6659;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+        background: var(--page-bg);
+        color: var(--page-ink);
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        padding: 2rem 1.5rem 3rem;
+        transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1rem;
+        max-width: 1240px;
+        margin: 0 auto 1.5rem;
+    }
+    .top h1 {
+        font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        margin: 0 0 0.45rem;
+        font-weight: 600;
+    }
+    .top p {
+        margin: 0;
+        font-size: 0.85rem;
+        color: var(--page-muted);
+        max-width: 62ch;
+        line-height: 1.5;
+    }
+    .toggle {
+        border: 1px solid var(--stage-border);
+        background: transparent;
+        color: var(--page-ink);
+        font: inherit;
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        padding: 0.6rem 0.95rem;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .toggle:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.15rem;
+        max-width: 1240px;
+        margin: 0 auto;
+    }
+    .card {
+        border: 1px solid var(--stage-border);
+        border-radius: 18px;
+        overflow: hidden;
+        background: var(--stage-bg);
+        transition: background 0.3s ease, border-color 0.2s ease;
+    }
+    .card__head {
+        display: flex;
+        align-items: baseline;
+        gap: 0.6rem;
+        padding: 0.85rem 1rem 0.7rem;
+    }
+    .card__key {
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        color: var(--cyan);
+        border: 1px solid rgba(79, 230, 239, 0.4);
+        border-radius: 5px;
+        padding: 0.12rem 0.4rem;
+    }
+    .card__name {
+        font-size: 0.8rem;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+        color: var(--stage-ink);
+        margin: 0;
+        font-weight: 600;
+    }
+    .card__desc {
+        padding: 0 1rem 0.85rem;
+        margin: 0;
+        font-size: 0.74rem;
+        line-height: 1.45;
+        color: var(--stage-muted);
+        min-height: 2.9em;
+    }
+
+    /* Each stage is a miniature of the hero: figure bottom-left, accents around. */
+    .stage {
+        position: relative;
+        height: 330px;
+        overflow: hidden;
+        background: var(--stage-bg);
+        border-top: 1px solid var(--stage-border);
+        cursor: crosshair;
+        touch-action: pan-y;
+    }
+    .stage__hint {
+        position: absolute;
+        top: 0.7rem;
+        left: 1rem;
+        z-index: 4;
+        font-size: 0.62rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--stage-muted);
+        pointer-events: none;
+        opacity: 0.85;
+    }
+
+    /* corner line accents */
+    .accent {
+        position: absolute;
+        height: 2px;
+        width: 110px;
+        border-radius: 2px;
+        background: linear-gradient(90deg, transparent, var(--cyan-line));
+        pointer-events: none;
+        will-change: transform;
+    }
+    .accent--tl { top: 22px; left: -10px; transform: rotate(38deg); }
+    .accent--tl2 { top: 2px; left: 34px; width: 86px; transform: rotate(38deg); opacity: 0.6; }
+    .accent--br { bottom: 30px; right: -14px; transform: rotate(38deg); }
+    .accent--br2 { bottom: 74px; right: 22px; width: 80px; transform: rotate(38deg); opacity: 0.5; }
+
+    /* figure */
+    .figure {
+        position: absolute;
+        left: 1.5rem;
+        bottom: 0;
+        width: 150px;
+        aspect-ratio: 688 / 960;
+        will-change: transform;
+        transition: filter 0.25s ease;
+    }
+    .figure__inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transform-style: preserve-3d;
+        will-change: transform;
+    }
+    .pose {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: bottom center;
+        opacity: 0;
+        transition: opacity 0.45s ease;
+        user-select: none;
+        -webkit-user-drag: none;
+    }
+    .pose.is-on { opacity: 1; }
+    body:not(.light) .figure {
+        filter: drop-shadow(0 18px 32px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 26px rgba(255, 255, 255, 0.1));
+    }
+    body.light .figure {
+        filter: drop-shadow(0 14px 28px rgba(58, 44, 32, 0.16)) drop-shadow(0 3px 8px rgba(58, 44, 32, 0.13));
+    }
+
+    /* C: pointer-following highlight */
+    .sheen {
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        background: radial-gradient(circle 90px at var(--sx, 50%) var(--sy, 50%),
+                    rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 70%);
+        mix-blend-mode: overlay;
+    }
+    body.light .sheen {
+        background: radial-gradient(circle 90px at var(--sx, 50%) var(--sy, 50%),
+                    rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 70%);
+        mix-blend-mode: soft-light;
+    }
+    .stage:hover .sheen { opacity: 1; }
+
+    /* B: state readout */
+    .state {
+        position: absolute;
+        top: 0.7rem;
+        right: 1rem;
+        z-index: 4;
+        font-size: 0.62rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--cyan);
+        pointer-events: none;
+        opacity: 0.9;
+    }
+
+    /* D: aura + grid drift layer */
+    .aura {
+        position: absolute;
+        left: 50%;
+        bottom: -40px;
+        width: 340px;
+        height: 340px;
+        transform: translateX(-50%);
+        background: radial-gradient(circle, rgba(79, 230, 239, 0.16), rgba(79, 230, 239, 0) 65%);
+        pointer-events: none;
+        will-change: transform;
+    }
+    .driftable { will-change: transform; }
+
+    .foot {
+        max-width: 1240px;
+        margin: 1.25rem auto 0;
+        font-size: 0.74rem;
+        line-height: 1.6;
+        color: var(--page-muted);
+    }
+    .foot strong { color: var(--page-ink); font-weight: 600; }
+
+    @media (max-width: 760px) {
+        .grid { grid-template-columns: 1fr; }
+        .stage { height: 290px; }
+        .figure { width: 120px; }
+    }
+</style>
+</head>
+<body>
+
+<div class="top">
+    <div>
+        <h1>Mouse-follow — four options</h1>
+        <p>Move the cursor across each stage. A is the current tilt, fixed and tamed. B retires the tilt for pose reactions. C replaces rotation with light and a magnetic lean. D leaves the figure perfectly still.</p>
+    </div>
+    <button class="toggle" id="themeBtn" type="button">Light / dark</button>
+</div>
+
+<div class="grid">
+
+    <section class="card">
+        <div class="card__head">
+            <span class="card__key">A</span>
+            <h2 class="card__name">Bounded parallax</h2>
+        </div>
+        <p class="card__desc">Tilt mapped to the section, clamped, ±6°/±4°, no scale. Figure leans away from the cursor, accents drift with it, glow rises continuously.</p>
+        <div class="stage" id="stageA">
+            <span class="stage__hint">Move the cursor</span>
+            <div class="accent accent--tl driftable"></div>
+            <div class="accent accent--tl2 driftable"></div>
+            <div class="accent accent--br driftable"></div>
+            <div class="accent accent--br2 driftable"></div>
+            <div class="figure">
+                <div class="figure__inner">
+                    <img class="pose is-on" src="./hero_background/hero-pose-1.webp" alt="" draggable="false">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="card__head">
+            <span class="card__key">B</span>
+            <h2 class="card__name">Pose reaction</h2>
+        </div>
+        <p class="card__desc">No 3D. Cursor enters → peace sign, 4s still → arms crossed, click → wink, leaving → hands in pockets.</p>
+        <div class="stage" id="stageB">
+            <span class="stage__hint">Hover · rest · click</span>
+            <span class="state" id="stateB">idle</span>
+            <div class="figure">
+                <div class="figure__inner">
+                    <img class="pose is-on" src="./hero_background/hero-pose-3.webp" alt="" draggable="false">
+                    <img class="pose" src="./hero_background/hero-pose-1.webp" alt="" draggable="false">
+                    <img class="pose" src="./hero_background/hero-pose-2.webp" alt="" draggable="false">
+                    <img class="pose" src="./hero_background/hero-pose-4.webp" alt="" draggable="false">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="card__head">
+            <span class="card__key">C</span>
+            <h2 class="card__name">Magnetic + highlight</h2>
+        </div>
+        <p class="card__desc">No rotation. The figure leans a few pixels toward the cursor and a soft light follows it; the contact shadow leans the other way.</p>
+        <div class="stage" id="stageC">
+            <span class="stage__hint">Move the cursor</span>
+            <div class="accent accent--tl"></div>
+            <div class="accent accent--br"></div>
+            <div class="figure" id="figC">
+                <div class="figure__inner">
+                    <img class="pose is-on" src="./hero_background/hero-pose-1.webp" alt="" draggable="false">
+                </div>
+            </div>
+            <div class="sheen" id="sheenC"></div>
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="card__head">
+            <span class="card__key">D</span>
+            <h2 class="card__name">Ambient only</h2>
+        </div>
+        <p class="card__desc">The artwork never moves. Only the cyan line accents and a faint aura drift with the pointer — the quietest option.</p>
+        <div class="stage" id="stageD">
+            <span class="stage__hint">Move the cursor</span>
+            <div class="aura driftable" id="auraD"></div>
+            <div class="accent accent--tl driftable"></div>
+            <div class="accent accent--tl2 driftable"></div>
+            <div class="accent accent--br driftable"></div>
+            <div class="accent accent--br2 driftable"></div>
+            <div class="figure">
+                <div class="figure__inner">
+                    <img class="pose is-on" src="./hero_background/hero-pose-1.webp" alt="" draggable="false">
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<p class="foot"><strong>Notes:</strong> A also fixes a bug in the live hero — <code>tilt.js</code> maps the cursor against the figure's rect but listens on the whole section, so the tilt runs unclamped to max. B, C and D all drop the 3D rotation, which is the one thing that visibly fights pixel art. C needs an extra overlay layer; D is ~10 lines. All four are motion-only and would sit behind a <code>prefers-reduced-motion</code> / <code>hover: none</code> guard like the current code.</p>
+
+<script>
+const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+
+/* ---------- A: bounded parallax ---------- */
+(() => {
+    const stage = document.getElementById('stageA');
+    if (!stage) return;
+    const inner = stage.querySelector('.figure__inner');
+    const figure = stage.querySelector('.figure');
+    const accents = stage.querySelectorAll('.accent');
+    const MAX_TILT = 6;
+    const MAX_Y = 4;
+    let tx = 0, ty = 0, cx = 0, cy = 0, raf = null;
+
+    const tick = () => {
+        cx += (tx - cx) * 0.12;
+        cy += (ty - cy) * 0.12;
+        const intensity = Math.min(1, Math.hypot(cx, cy) / MAX_TILT);
+        inner.style.transform =
+            `perspective(900px) rotateY(${cx.toFixed(2)}deg) rotateX(${cy.toFixed(2)}deg)` +
+            ` translate3d(${(-cx * 1.1).toFixed(2)}px, ${(-cy * 1.4).toFixed(2)}px, 0)`;
+        accents.forEach((a) => {
+            a.style.transform = `translate3d(${(cx * 1.9).toFixed(2)}px, ${(cy * 1.3).toFixed(2)}px, 0) rotate(38deg)`;
+        });
+        figure.style.filter = document.body.classList.contains('light')
+            ? `drop-shadow(0 ${(16 + 8 * intensity).toFixed(0)}px ${(30 + 12 * intensity).toFixed(0)}px rgba(58, 44, 32, ${(0.16 + 0.06 * intensity).toFixed(2)}))`
+            : `drop-shadow(0 ${(18 + 6 * intensity).toFixed(0)}px ${(32 + 12 * intensity).toFixed(0)}px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 ${(26 + 16 * intensity).toFixed(0)}px rgba(255, 255, 255, ${(0.1 + 0.1 * intensity).toFixed(2)}))`;
+        if (Math.abs(tx - cx) > 0.01 || Math.abs(ty - cy) > 0.01) {
+            raf = requestAnimationFrame(tick);
+        } else {
+            raf = null;
+        }
+    };
+    const wake = () => { if (!raf) raf = requestAnimationFrame(tick); };
+
+    stage.addEventListener('pointermove', (e) => {
+        const r = stage.getBoundingClientRect();
+        const nx = clamp(((e.clientX - r.left) / r.width - 0.5) * 2, -1, 1);
+        const ny = clamp(((e.clientY - r.top) / r.height - 0.5) * 2, -1, 1);
+        tx = -nx * MAX_TILT;
+        ty = ny * MAX_Y;
+        wake();
+    });
+    stage.addEventListener('pointerleave', () => { tx = 0; ty = 0; wake(); });
+})();
+
+/* ---------- B: pose reaction ---------- */
+(() => {
+    const stage = document.getElementById('stageB');
+    if (!stage) return;
+    const poses = stage.querySelectorAll('.pose');
+    const label = document.getElementById('stateB');
+    const IDLE_MS = 4000;
+    let timer = null;
+    let waveTimer = null;
+
+    const setPose = (i, name) => {
+        poses.forEach((p, k) => p.classList.toggle('is-on', k === i));
+        label.textContent = name;
+    };
+
+    const still = () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+            if (stage.matches(':hover')) setPose(2, 'arms crossed');
+        }, IDLE_MS);
+    };
+
+    stage.addEventListener('pointerenter', () => { setPose(1, 'peace'); still(); });
+    stage.addEventListener('pointermove', () => { setPose(1, 'peace'); still(); });
+    stage.addEventListener('pointerleave', () => {
+        clearTimeout(timer);
+        setPose(0, 'hands in pockets');
+    });
+    stage.addEventListener('pointerdown', () => {
+        if (waveTimer) return;
+        clearTimeout(timer);
+        setPose(3, 'wink');
+        waveTimer = setTimeout(() => {
+            waveTimer = null;
+            if (stage.matches(':hover')) { setPose(1, 'peace'); still(); }
+            else setPose(0, 'hands in pockets');
+        }, 1600);
+    });
+})();
+
+/* ---------- C: magnetic + highlight ---------- */
+(() => {
+    const stage = document.getElementById('stageC');
+    if (!stage) return;
+    const figure = document.getElementById('figC');
+    const sheen = document.getElementById('sheenC');
+    let tx = 0, ty = 0, cx = 0, cy = 0, raf = null;
+
+    const tick = () => {
+        cx += (tx - cx) * 0.1;
+        cy += (ty - cy) * 0.1;
+        figure.style.transform = `translate3d(${cx.toFixed(2)}px, ${cy.toFixed(2)}px, 0)`;
+        if (Math.abs(tx - cx) > 0.02 || Math.abs(ty - cy) > 0.02) raf = requestAnimationFrame(tick);
+        else raf = null;
+    };
+    const wake = () => { if (!raf) raf = requestAnimationFrame(tick); };
+
+    stage.addEventListener('pointermove', (e) => {
+        const r = stage.getBoundingClientRect();
+        const nx = clamp((e.clientX - r.left) / r.width - 0.5, -0.5, 0.5) * 2;
+        const ny = clamp((e.clientY - r.top) / r.height - 0.5, -0.5, 0.5) * 2;
+        tx = nx * 9;
+        ty = ny * 6;
+        sheen.style.setProperty('--sx', `${((e.clientX - r.left) / r.width) * 100}%`);
+        sheen.style.setProperty('--sy', `${((e.clientY - r.top) / r.height) * 100}%`);
+        wake();
+    });
+    stage.addEventListener('pointerleave', () => { tx = 0; ty = 0; wake(); });
+})();
+
+/* ---------- D: ambient only ---------- */
+(() => {
+    const stage = document.getElementById('stageD');
+    if (!stage) return;
+    const drifters = stage.querySelectorAll('.driftable');
+    let tx = 0, ty = 0, cx = 0, cy = 0, raf = null;
+
+    const tick = () => {
+        cx += (tx - cx) * 0.08;
+        cy += (ty - cy) * 0.08;
+        drifters.forEach((el) => {
+            const depth = el.classList.contains('aura') ? 0.55 : 1;
+            el.style.transform = `translate3d(${(cx * 10 * depth).toFixed(2)}px, ${(cy * 7 * depth).toFixed(2)}px, 0)` +
+                (el.classList.contains('aura') ? ' translateX(-50%)' : ' rotate(38deg)');
+        });
+        if (Math.abs(tx - cx) > 0.01 || Math.abs(ty - cy) > 0.01) raf = requestAnimationFrame(tick);
+        else raf = null;
+    };
+    const wake = () => { if (!raf) raf = requestAnimationFrame(tick); };
+
+    stage.addEventListener('pointermove', (e) => {
+        const r = stage.getBoundingClientRect();
+        tx = clamp(((e.clientX - r.left) / r.width - 0.5) * 2, -1, 1);
+        ty = clamp(((e.clientY - r.top) / r.height - 0.5) * 2, -1, 1);
+        wake();
+    });
+    stage.addEventListener('pointerleave', () => { tx = 0; ty = 0; wake(); });
+})();
+
+/* ---------- theme ---------- */
+document.getElementById('themeBtn').addEventListener('click', () => {
+    document.body.classList.toggle('light');
+});
+</script>
+</body>
+</html>

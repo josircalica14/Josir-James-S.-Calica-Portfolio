@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Cup of Jay - Front-end Developer & Photo Editor Portolio">
-    <link rel="stylesheet" href="style.css?v=27">
-    <link rel="stylesheet" href="css/about.css?v=28">
+    <link rel="stylesheet" href="style.css?v=37">
+    <link rel="stylesheet" href="css/about.css?v=32">
     <link rel="stylesheet" href="css/edits.css?v=22">
     <link rel="stylesheet" href="css/socials.css?v=8">
     <link rel="stylesheet" href="css/certifications.css?v=17">
@@ -141,7 +141,14 @@
                     <span class="hero-subtitle__tagline">Crafting the everyday into something worth keeping</span>
                 </p>
             </div>
-            <img class="hero-image" src="./hero_background/background1v2.webp" alt="Hero illustration" fetchpriority="high" decoding="async">
+            <!-- Four pixel portraits, stacked in one box and cross-faded in place
+                 by js/hero-poses.js. The wrapper carries the label and the tilt. -->
+            <div class="hero-image" role="img" aria-label="Pixel-art illustration of Josir James in a blue suit">
+                <img class="hero-pose is-active" src="./hero_background/hero-pose-1.webp" alt="" width="688" height="960" fetchpriority="high" decoding="async">
+                <img class="hero-pose" src="./hero_background/hero-pose-2.webp" alt="" width="688" height="960" fetchpriority="low" decoding="async">
+                <img class="hero-pose" src="./hero_background/hero-pose-3.webp" alt="" width="688" height="960" fetchpriority="low" decoding="async">
+                <img class="hero-pose" src="./hero_background/hero-pose-4.webp" alt="" width="688" height="960" fetchpriority="low" decoding="async">
+            </div>
         </div>
 
         <!-- Opposite-corner line accents (top-left + bottom-right) -->
@@ -179,7 +186,8 @@
     <hr class="section-separator">
 
     <!-- About Section — statement band: name at display scale, claim in the
-         brand accent, portrait slab tied by a register line, facts as a rail. -->
+         brand accent, portrait bleeding to the page edge and dissolving into
+         the section, facts as a rail. -->
     <section class="about-band" data-reveal>
         <div class="about-band__left">
             <div class="about-band__type">
@@ -504,7 +512,7 @@
         Â© 2025 JOSIR JAMES S. CALICA
     </footer>
 
-    <script type="module" src="main.js?v=24"></script>
+    <script type="module" src="main.js?v=26"></script>
     <script src="lib/libgif.js" defer></script>
     <script type="module" src="lib/web-pet-engine.js"></script>
 </body>

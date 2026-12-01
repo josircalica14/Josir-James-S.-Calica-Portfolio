@@ -3,7 +3,7 @@
 
 import { initTheme } from './js/theme.js';
 import { setupHeroTyper } from './js/hero-typer.js';
-import { setupHeroTilt } from './js/hero-tilt.js';
+import { setupHeroPoses } from './js/hero-poses.js';
 import { setupSpotlight } from './js/spotlight.js';
 import { setupEditsCarousel } from './js/edits-carousel.js';
 import { setupGalleryHeroSlides } from './js/gallery-hero-slides.js';
@@ -22,7 +22,7 @@ setupNavScroll();
 setupNavLoadAnimation();
 
 setupHeroTyper();
-setupHeroTilt();
+setupHeroPoses();
 setupSpotlight();
 setupEditsCarousel();
 setupGalleryHeroSlides();

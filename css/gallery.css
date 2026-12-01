@@ -49,7 +49,7 @@ body.light-mode {
 
 .gallery-header__subtitle {
     font-family: 'ProjectCardDescriptionFont', sans-serif;
-    color: rgba(224, 224, 224, 0.55);
+    color: rgba(224, 224, 224, 0.72);
     line-height: 1.8;
     font-size: 0.98rem;
     max-width: 34rem;
@@ -78,7 +78,7 @@ body.light-mode {
     font-family: 'ProjectCardEyeBrowFont', sans-serif;
     font-size: 0.6rem;
     letter-spacing: 0.22em;
-    color: rgba(224, 224, 224, 0.55);
+    color: rgba(224, 224, 224, 0.68);
     text-transform: uppercase;
 }
 
@@ -200,11 +200,17 @@ body.light-mode {
     align-self: start;
 }
 
-.gallery-ledger__num {
+/* Kicker — says what the discipline is, not where it sits in a sequence. The
+   four sections are separate bodies of work rather than steps, so the old
+   01–04 running number read as an index nothing else on the page referred to. */
+.gallery-ledger__kick {
+    display: block;
     font-family: 'ProjectCardTagsFont', sans-serif;
-    font-size: 0.72rem;
+    font-size: 0.68rem;
     color: var(--gallery-accent);
-    letter-spacing: 0.3em;
+    letter-spacing: 0.18em;
+    line-height: 1.45;
+    text-transform: uppercase;
 }
 
 .gallery-ledger__label h2 {
@@ -217,7 +223,7 @@ body.light-mode {
 .gallery-ledger__label p {
     font-family: 'ProjectCardDescriptionFont', sans-serif;
     font-size: 0.88rem;
-    color: rgba(224, 224, 224, 0.55);
+    color: rgba(224, 224, 224, 0.72);
     line-height: 1.7;
     max-width: 220px;
 }
@@ -231,11 +237,11 @@ body.light-mode {
     font-size: 0.66rem;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: rgba(224, 224, 224, 0.42);
+    color: rgba(224, 224, 224, 0.66);
 }
 
 .gallery-ledger__label p.gallery-ledger__meta b {
-    color: rgba(224, 224, 224, 0.68);
+    color: rgba(224, 224, 224, 0.85);
     font-weight: 600;
     margin-right: 0.35rem;
 }
@@ -500,7 +506,10 @@ body.light-mode {
     align-items: center;
     gap: 0.7rem;
     padding: 0.72rem 1.9rem;
-    background: var(--gallery-accent-soft);
+    /* A 12% tint, not the 40% border/handle value: at 40% the cyan label sat
+       on its own teal wash at 3.3:1, and the tint is only there to hint the
+       accent anyway. */
+    background: rgba(34, 205, 218, 0.12);
     border: 1.5px solid var(--gallery-accent);
     color: var(--gallery-accent);
     font-family: 'ProjectCardTagsFont', sans-serif;
@@ -534,11 +543,37 @@ body.light-mode {
     transform: translateX(3px);
 }
 
+/* The back link points the other way, so its arrow travels left */
+.gallery-ledger__more--back:hover .gallery-ledger__more-icon,
+.gallery-ledger__more--back:focus-visible .gallery-ledger__more-icon {
+    transform: translateX(-3px);
+}
+
 /* ═══ Section pages — full roll with before/after reveals ═══ */
 .gallery-section-main {
     max-width: 980px;
     margin: 0 auto;
     padding: 8.5rem 2rem 4rem;
+}
+
+/* Header: the lede keeps its own measure on the left, the facts sit on a right
+   rail aligned to the lede's last line. Before this the intro stopped at 560px
+   inside a 980px column and left half the header empty beside the title. */
+.gallery-section__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1.6rem 2.4rem;
+    align-items: end;
+}
+
+.gallery-section__head .gallery-section__meta {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: flex-end;
+    gap: 0.45rem;
+    margin: 0;
+    padding-bottom: 0.3rem;
+    text-align: right;
 }
 
 .gallery-section__crumbs {
@@ -554,7 +589,7 @@ body.light-mode {
 
 .gallery-section__crumbs a {
     color: inherit;
-    opacity: 0.5;
+    opacity: 0.72;
     text-decoration: none;
     transition: opacity 0.25s ease;
 }
@@ -573,7 +608,7 @@ body.light-mode {
 
 .gallery-section__intro {
     font-family: 'ProjectCardDescriptionFont', sans-serif;
-    color: rgba(224, 224, 224, 0.55);
+    color: rgba(224, 224, 224, 0.72);
     max-width: 560px;
     line-height: 1.8;
     font-size: 0.95rem;
@@ -588,11 +623,11 @@ body.light-mode {
     font-size: 0.68rem;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: rgba(224, 224, 224, 0.42);
+    color: rgba(224, 224, 224, 0.66);
 }
 
 .gallery-section__meta b {
-    color: rgba(224, 224, 224, 0.68);
+    color: rgba(224, 224, 224, 0.85);
     font-weight: 600;
     margin-right: 0.35rem;
 }
@@ -601,7 +636,7 @@ body.light-mode {
     font-family: 'ProjectCardDescriptionFont', sans-serif;
     font-size: 0.6rem;
     letter-spacing: 0.24em;
-    color: rgba(224, 224, 224, 0.4);
+    color: rgba(224, 224, 224, 0.6);
     text-transform: uppercase;
     display: flex;
     align-items: center;
@@ -793,13 +828,13 @@ body.light-mode {
     font-family: 'ProjectCardDescriptionFont', sans-serif;
     font-size: 0.68rem;
     line-height: 1.5;
-    color: rgba(224, 224, 224, 0.45);
+    color: rgba(224, 224, 224, 0.68);
 }
 
 .ba-item__credit a {
     color: inherit;
     text-decoration: none;
-    border-bottom: 1px solid rgba(224, 224, 224, 0.2);
+    border-bottom: 1px solid rgba(224, 224, 224, 0.32);
 }
 
 .ba-item__credit a:hover,
@@ -853,6 +888,21 @@ body.light-mode .ba-item--photoshop img:hover {
     .ba-grid {
         column-count: 1;
     }
+
+    /* Stack the header: the facts drop under the intro as a normal meta row */
+    .gallery-section__head {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+    }
+
+    .gallery-section__head .gallery-section__meta {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0.4rem 1.2rem;
+        padding-bottom: 0;
+        text-align: left;
+    }
 }
 
 @media (max-width: 700px) {
@@ -874,7 +924,7 @@ body.light-mode .ba-item--photoshop img:hover {
     font-family: 'ProjectCardEyeBrowFont', sans-serif;
     font-size: 0.62rem;
     letter-spacing: 0.3em;
-    color: rgba(224, 224, 224, 0.35);
+    color: rgba(224, 224, 224, 0.58);
 }
 
 /* ═══ Responsive ═══ */
@@ -944,7 +994,7 @@ body.light-mode .gallery-ledger__label h2 {
 body.light-mode .gallery-header__subtitle,
 body.light-mode .gallery-ledger__label p,
 body.light-mode .gallery-header__stat span {
-    color: rgba(34, 34, 34, 0.6);
+    color: rgba(34, 34, 34, 0.75);
 }
 
 body.light-mode .gallery-header__media {
@@ -1030,26 +1080,29 @@ body.light-mode .ba-item__name {
 }
 
 body.light-mode .ba-item__credit {
-    color: rgba(34, 34, 34, 0.5);
+    color: rgba(34, 34, 34, 0.7);
 }
 
 body.light-mode .ba-item__credit a {
     border-bottom-color: rgba(34, 34, 34, 0.22);
 }
 
-body.light-mode .gallery-section__intro,
+body.light-mode .gallery-section__intro {
+    color: rgba(34, 34, 34, 0.75);
+}
+
 body.light-mode .gallery-section__hint {
-    color: rgba(34, 34, 34, 0.55);
+    color: rgba(34, 34, 34, 0.68);
 }
 
 body.light-mode .gallery-section__meta,
 body.light-mode .gallery-ledger__meta {
-    color: rgba(34, 34, 34, 0.5);
+    color: rgba(34, 34, 34, 0.7);
 }
 
 body.light-mode .gallery-section__meta b,
 body.light-mode .gallery-ledger__meta b {
-    color: rgba(34, 34, 34, 0.75);
+    color: rgba(34, 34, 34, 0.85);
 }
 
 body.light-mode .gallery-section__hint::after {
@@ -1084,7 +1137,7 @@ body.light-mode .ba__label--after {
 
 body.light-mode .gallery-footer {
     border-top-color: rgba(0, 0, 0, 0.1);
-    color: rgba(34, 34, 34, 0.4);
+    color: rgba(34, 34, 34, 0.68);
 }
 
 /* ═══ Reduced motion ═══ */

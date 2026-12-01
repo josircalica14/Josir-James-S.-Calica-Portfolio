@@ -6,11 +6,11 @@
     font-family: 'ProjectCardEyeBrowFont', sans-serif;
     font-size: 0.62rem;
     letter-spacing: 0.3em;
-    color: rgba(224, 224, 224, 0.35);
+    color: rgba(224, 224, 224, 0.58);
     margin-top: 4rem;
 }
 
 body.light-mode .site-footer {
     border-top-color: rgba(0, 0, 0, 0.1);
-    color: rgba(34, 34, 34, 0.4);
+    color: rgba(34, 34, 34, 0.68);
 }

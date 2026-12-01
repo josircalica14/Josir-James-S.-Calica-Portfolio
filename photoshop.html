@@ -7,9 +7,9 @@
     <title>Photoshop | Josir James S. Calica</title>
     <link rel="stylesheet" href="style.css?v=27">
     <link rel="stylesheet" href="css/about.css">
-    <link rel="stylesheet" href="css/gallery.css?v=22">
-    <link rel="stylesheet" href="css/focus-modal.css?v=6">
-    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/gallery.css?v=34">
+    <link rel="stylesheet" href="css/focus-modal.css?v=8">
+    <link rel="stylesheet" href="css/footer.css?v=2">
     <link rel="stylesheet" href="theme-toggle.css">
     <script>
         (function() {
@@ -110,15 +110,23 @@
          To add a plate: copy a .ba-item figure, swap both img srcs (before first,
          after second) and keep the two urls' dimensions identical. -->
     <main class="gallery-section-main">
-        <div class="gallery-section__crumbs" data-reveal>
-            <a href="gallery.html">Gallery</a>
-            <span aria-hidden="true">/</span>
-            <span>02 — Photoshop</span>
+        <div class="gallery-section__head">
+            <div class="gallery-section__lede" data-reveal>
+                <div class="gallery-section__crumbs">
+                    <a href="gallery.html">Gallery</a>
+                    <span aria-hidden="true">/</span>
+                    <span>Photoshop</span>
+                </div>
+                <h1 class="gallery-section__title">Photoshop</h1>
+                <p class="gallery-section__intro">Manipulation, mockups, and layout practice made in Photoshop — a coffee-shop practice design, a poster mockup, and wallpapers built for my own screens.</p>
+            </div>
+            <p class="gallery-section__meta" data-reveal data-reveal-delay="1">
+                <span><b>Made in</b> Adobe Photoshop</span>
+                <span><b>Roll</b> 5 works</span>
+            </p>
         </div>
-        <h1 class="gallery-section__title" data-reveal data-reveal-delay="1">Photoshop</h1>
-        <p class="gallery-section__intro" data-reveal data-reveal-delay="2">Creative photo manipulation and design work — where imagination meets reality.</p>
 
-        <p class="gallery-section__hint">drag a divider — before / after</p>
+        <p class="gallery-section__hint">click a plate — open it full size</p>
 
         <div class="ba-grid" data-reveal data-reveal-delay="2">
             <figure class="ba-item ba-item--photoshop">
@@ -139,14 +147,14 @@
             </figure>
             <figure class="ba-item ba-item--photoshop">
                 <img src="./assets/gallery/photoshop/after/photoshop-05.webp" alt="Photoshop Work 05" width="1080" height="1350" loading="lazy" decoding="async">
-                <figcaption><span class="ba-item__name">(Practice Design) Brew & Bloom Coffee Shop</span><span class="gallery-ledger__tag">Design</span></figcaption>
+                <figcaption><span class="ba-item__name">(Practice design) Brew &amp; Bloom Coffee Shop</span><span class="gallery-ledger__tag">Design</span></figcaption>
             </figure>
             
         </div>
 
         <div class="gallery-section__end">
-            <a class="gallery-ledger__more" href="gallery.html">
-                <svg class="gallery-ledger__more-icon" viewBox="0 0 16 16" aria-hidden="true" style="transform: none;"><path d="M3.5 8 9 2.5l1.4 1.4L6.3 8l4.1 4.1L9 13.5Z" fill="currentColor"/></svg>
+            <a class="gallery-ledger__more gallery-ledger__more--back" href="gallery.html">
+                <svg class="gallery-ledger__more-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8 9 2.5l1.4 1.4L6.3 8l4.1 4.1L9 13.5Z" fill="currentColor"/></svg>
                 <span class="gallery-ledger__more-text">Back to gallery</span>
             </a>
         </div>
@@ -156,7 +164,7 @@
         © 2025 JOSIR JAMES S. CALICA
     </footer>
 
-    <script type="module" src="main.js?v=24"></script>
+    <script type="module" src="main.js?v=26"></script>
     <script src="lib/libgif.js"></script>
     <script type="module" src="lib/web-pet-engine.js"></script>
 </body>

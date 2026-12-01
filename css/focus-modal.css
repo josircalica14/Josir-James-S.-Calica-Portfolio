@@ -35,7 +35,15 @@
     z-index: 10050;
     display: grid;
     place-items: center;
-    padding: clamp(1rem, 3vw, 2.5rem);
+    /* Breathing room around the photo: modest on a laptop, a touch wider once
+       the window has room to spare. */
+    --focus-pad: clamp(0.85rem, 1.6vw, 2rem);
+    padding: var(--focus-pad);
+    /* Everything the overlay stacks around the photo — that padding, the two
+       figure gaps, the caption and the Close pill — so the plate can claim the
+       rest of the height. Tying it to the real padding keeps the frame even at
+       every width instead of leaving a fixed hole. */
+    --focus-reserve: calc(2 * var(--focus-pad) + 5.25rem);
 }
 
 .focus-modal[hidden] {
@@ -100,14 +108,24 @@
 
 /* The plate sizes itself from the viewport: as wide as the window allows, and
    never taller than the space the title and the close button leave. A tall
-   portrait frame and a wide landscape one both land fully on screen. */
+   portrait frame and a wide landscape one both land fully on screen, and a big
+   monitor spends its extra room on the photo instead of the dimmed backdrop. */
 .focus-modal__plate {
     --shot-ratio: 0.75;
-    width: min(94vw, calc((100vh - 15rem) * var(--shot-ratio)));
-    max-height: calc(100vh - 15rem);
+    width: min(94vw, 110rem, calc((100vh - var(--focus-reserve)) * var(--shot-ratio)));
+    max-height: calc(100vh - var(--focus-reserve));
     margin: 0;
     border-radius: 6px;
     box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+}
+
+/* Dynamic viewport units follow the mobile URL bar, which can hide while the
+   overlay is open; the static 100vh rules above stay as the fallback. */
+@supports (height: 100dvh) {
+    .focus-modal__plate {
+        width: min(94vw, 110rem, calc((100dvh - var(--focus-reserve)) * var(--shot-ratio)));
+        max-height: calc(100dvh - var(--focus-reserve));
+    }
 }
 
 .focus-modal__caption {
@@ -116,7 +134,7 @@
     align-items: baseline;
     justify-content: center;
     gap: 0.45rem 0.8rem;
-    max-width: 94vw;
+    max-width: min(94vw, 110rem);
     font-family: 'ProjectCardTagsFont', sans-serif;
     font-size: 0.72rem;
     letter-spacing: 0.22em;
@@ -168,16 +186,14 @@ body.focus-modal-open {
    the title/button sit closer. */
 @media (max-width: 600px) {
     .focus-modal {
-        padding: 0.85rem;
+        /* The caption wraps to two lines here, so the chrome is only a little
+           shorter than on a desktop; the photo keeps the rest of the height. */
+        --focus-pad: 0.85rem;
+        --focus-reserve: 9rem;
     }
 
     .focus-modal__figure {
         gap: 0.7rem;
-    }
-
-    .focus-modal__plate {
-        width: min(94vw, calc((100vh - 11rem) * var(--shot-ratio)));
-        max-height: calc(100vh - 11rem);
     }
 
     .focus-modal__caption {

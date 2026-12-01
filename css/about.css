@@ -1,7 +1,7 @@
 /* ═══ About Section — statement band ═══
    The name carries the section at display scale, the claim sits under it in
-   the brand accent, and the portrait is a tall slab tied to the type by a
-   register line. Facts read as a data rail, not a card. */
+   the brand accent, and the portrait runs out of the column to the page edge,
+   dissolving into the page on its left. Facts read as a data rail, not a card. */
 
 .about-band {
     --ab-accent: var(--brand-primary, #22cdda);
@@ -10,6 +10,12 @@
     --ab-faint: rgba(224, 224, 224, 0.42);
     --ab-line: var(--border-color, #333333);
     --ab-pad-x: clamp(1rem, 3vw, 2rem);
+    /* Page colour, for the dissolve at the photo's left edge. */
+    --ab-bg: var(--dark-bg-primary, #242424);
+    /* How far the slab travels past the section's content edge, out to the
+       viewport edge. Zero on screens narrower than the 1240px band. */
+    --ab-bleed: calc(-1 * (var(--ab-pad-x) +
+        max(0px, (100vw - 1240px - 2 * var(--ab-pad-x)) / 2)));
 
     display: grid;
     grid-template-columns: minmax(0, 1fr) clamp(240px, 30vw, 400px);
@@ -25,12 +31,12 @@ body.light-mode .about-band {
     --ab-ink: var(--light-text-primary, #222222);
     --ab-mut: rgba(34, 34, 34, 0.64);
     --ab-faint: rgba(34, 34, 34, 0.46);
+    --ab-bg: var(--light-bg-primary, #ffffff);
 }
 
 .about-band__left {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
     gap: clamp(1.6rem, 4vw, 2.4rem);
     min-width: 0;
 }
@@ -135,26 +141,38 @@ body.light-mode .about-band {
     border-bottom-color: var(--ab-accent);
 }
 
-/* Portrait slab — the register line is the only thing joining it to the type,
-   so the image is never framed like a card. */
-.about-band__slab { position: relative; min-height: 340px; }
+/* Portrait slab — the photo leaves the column, runs to the page edge and
+   starts and ends on the section's own edges, so the band is framed by the
+   photograph instead of holding a picture beside the type. */
+.about-band__slab {
+    position: relative;
+    min-height: 340px;
+    /* A slight overshoot, not the whole section padding: on a wide screen the
+       full bleed made a 650px-wide photo tower over a 480px text block. */
+    margin: calc(-1 * clamp(1rem, 2vw, 2rem)) var(--ab-bleed)
+            calc(-1 * clamp(1rem, 2vw, 2rem)) 0;
+    overflow: hidden;
+}
 
 .about-band__slab img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: 50% 22%;
 }
 
-.about-band__slab::before {
+/* The dissolve — page colour at the image's left edge, gone by just under
+   half, so the photo is a surface the section sits on rather than a panel. */
+.about-band__slab::after {
     content: '';
     position: absolute;
-    top: 0;
-    bottom: 0;
-    left: calc(-1 * clamp(0.75rem, 2vw, 2rem));
-    width: 1px;
-    background: linear-gradient(var(--ab-accent), transparent 70%);
+    inset: 0;
     pointer-events: none;
+    background: linear-gradient(90deg,
+        var(--ab-bg) 0%,
+        color-mix(in srgb, var(--ab-bg) 92%, transparent) 8%,
+        transparent min(120px, 26%));
 }
 
 @media (max-width: 900px) {
@@ -163,8 +181,9 @@ body.light-mode .about-band {
         order: -1;
         min-height: 0;
         aspect-ratio: 4 / 3;
+        margin: 0;
     }
-    .about-band__slab::before { display: none; }
+    .about-band__slab::after { display: none; }
     .about-band .about-band__name { font-size: clamp(2.2rem, 9vw, 3.2rem); }
 }
 
