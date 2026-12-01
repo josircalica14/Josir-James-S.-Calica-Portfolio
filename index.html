@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Cup of Jay - Front-end Developer & Photo Editor Portolio">
-    <link rel="stylesheet" href="style.css?v=37">
+    <link rel="stylesheet" href="style.css?v=46">
     <link rel="stylesheet" href="css/about.css?v=32">
     <link rel="stylesheet" href="css/edits.css?v=22">
     <link rel="stylesheet" href="css/socials.css?v=8">
@@ -148,6 +148,21 @@
                 <img class="hero-pose" src="./hero_background/hero-pose-2.webp" alt="" width="688" height="960" fetchpriority="low" decoding="async">
                 <img class="hero-pose" src="./hero_background/hero-pose-3.webp" alt="" width="688" height="960" fetchpriority="low" decoding="async">
                 <img class="hero-pose" src="./hero_background/hero-pose-4.webp" alt="" width="688" height="960" fetchpriority="low" decoding="async">
+                <!-- Pixel speech bubble, shown on click by js/hero-poses.js.
+                     Square stepped corners and a hard outline so it belongs to
+                     the artwork rather than to the page's soft UI. -->
+                <div class="hero-bubble" aria-hidden="true">
+                    <span class="hero-bubble__frame">
+                        <span class="hero-bubble__text">Welcome!</span>
+                    </span>
+                    <span class="hero-bubble__tail"><span class="hero-bubble__tail-fill"></span></span>
+                </div>
+                <!-- Standing invitation: a soft nudge beside him, hidden again
+                     on the first click by js/hero-poses.js. -->
+                <div class="hero-hint" aria-hidden="true">
+                    <span class="hero-hint__tap"><span class="hero-hint__arrow"></span></span>
+                    <span class="hero-hint__text">Click me</span>
+                </div>
             </div>
         </div>
 
@@ -512,7 +527,7 @@
         Â© 2025 JOSIR JAMES S. CALICA
     </footer>
 
-    <script type="module" src="main.js?v=26"></script>
+    <script type="module" src="main.js?v=30"></script>
     <script src="lib/libgif.js" defer></script>
     <script type="module" src="lib/web-pet-engine.js"></script>
 </body>

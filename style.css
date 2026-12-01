@@ -728,16 +728,57 @@ body.light-mode {
     bottom: 0;
     left: max(1.5rem, calc(50% - 41rem));
     right: auto;
-    width: 19rem;
+    width: 21rem;
     aspect-ratio: 688 / 960;
-    pointer-events: none;
+    /* The figure itself is the click target for the pixel burst. The pose
+       reactions still listen on the section, so hovering the black around him
+       behaves exactly as before. */
+    pointer-events: auto;
+    cursor: pointer;
     user-select: none;
     -webkit-user-select: none;
-    filter: drop-shadow(0 16px 30px rgba(0, 0, 0, 0.5));
+    transform-origin: 50% 100%;
     transform-style: preserve-3d;
-    /* The transform is written every rAF frame by the tilt; a CSS transition
-       on it would lag each frame behind the cursor. Only the glow eases. */
-    transition: filter 0.4s ease;
+    /* Written by js/hero-poses.js from the pointer position: the stage light
+       drifts a few pixels against the cursor. */
+    --stage-x: 0px;
+    --stage-y: 0px;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Hovering the figure lifts him a hair off the page. Scaling from the feet
+   keeps him standing on the bottom edge instead of floating above it. */
+.hero-image:hover {
+    transform: scale(1.015);
+}
+
+/* Stage light — a pool he stands in plus a faint bloom behind him, so the
+   character is lit rather than pasted onto a flat page. The pool drifts
+   against the pointer and breathes slowly: the hero's only ambient motion. */
+.hero-image::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    left: -46%;
+    right: -46%;
+    bottom: 0;
+    height: 64%;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 66% 24% at 50% 100%,
+            rgba(34, 205, 218, 0.34) 0%,
+            rgba(34, 205, 218, 0.12) 48%,
+            rgba(34, 205, 218, 0) 78%),
+        radial-gradient(ellipse 56% 52% at 50% 84%,
+            rgba(34, 205, 218, 0.12) 0%,
+            rgba(34, 205, 218, 0) 70%);
+    transform: translate3d(var(--stage-x), var(--stage-y), 0);
+    animation: hero-stage-breathe 7s ease-in-out infinite;
+}
+
+@keyframes hero-stage-breathe {
+    0%, 100% { opacity: 0.82; }
+    50%      { opacity: 1; }
 }
 
 /* Every pose sits on top of every other; only the active one is opaque, so a
@@ -752,7 +793,10 @@ body.light-mode {
     object-position: center bottom;
     opacity: 0;
     transform: scale(0.985);
-    transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    filter: drop-shadow(0 16px 30px rgba(0, 0, 0, 0.5));
+    transition: opacity 0.5s ease,
+                transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 0.4s ease;
     will-change: opacity;
 }
 
@@ -761,24 +805,298 @@ body.light-mode {
     transform: none;
 }
 
-/* Dark: one grounded contact shadow plus a wide, faint bloom that lifts the
-   pale line art off the near-black hero. No small-radius white rim — at 1–2px
-   it traces every stroke and reads as a cut-out sticker. */
-body:not(.light-mode) .hero-image {
+/* Dark: a grounded contact shadow, a wide faint bloom that lifts the pale line
+   art off the near-black hero, and a cyan rim on the side the corner accents
+   light from — without it the navy suit sinks into #141414. No small-radius
+   white rim: at 1–2px it traces every stroke and reads as a cut-out sticker. */
+body:not(.light-mode) .hero-pose {
     filter: drop-shadow(0 18px 32px rgba(0, 0, 0, 0.6))
-            drop-shadow(0 0 26px rgba(255, 255, 255, 0.1));
+            drop-shadow(0 0 26px rgba(255, 255, 255, 0.12))
+            drop-shadow(-4px 0 8px rgba(34, 205, 218, 0.38));
 }
 
 /* Light: warm shadow tinted from the cream hero rather than neutral black,
-   which turned muddy over #F9F6EE. */
-body.light-mode .hero-image {
+   which turned muddy over #F9F6EE, with the same rim turned down. */
+body.light-mode .hero-pose {
     filter: drop-shadow(0 14px 28px rgba(58, 44, 32, 0.16))
-            drop-shadow(0 3px 8px rgba(58, 44, 32, 0.13));
+            drop-shadow(0 3px 8px rgba(58, 44, 32, 0.13))
+            drop-shadow(-3px 0 6px rgba(34, 205, 218, 0.3));
+}
+
+/* Light: the cream hero is already bright, so the bloom would read as a white
+   cloud around him. Only the cyan floor pool stays, kept faint. */
+body.light-mode .hero-image::before {
+    background:
+        radial-gradient(ellipse 70% 30% at 50% 100%,
+            rgba(34, 205, 218, 0.12) 0%,
+            rgba(34, 205, 218, 0.04) 52%,
+            rgba(34, 205, 218, 0) 82%);
+}
+
+/* Click burst — a few square pixels thrown from the cursor, sized to the
+   artwork's own grid rather than as confetti. */
+.hero-spark {
+    position: absolute;
+    z-index: 3;
+    width: 6px;
+    height: 6px;
+    margin: -3px 0 0 -3px;
+    pointer-events: none;
+    animation: hero-spark 540ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes hero-spark {
+    from { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+    to   { transform: translate3d(var(--dx), var(--dy), 0) scale(0.35); opacity: 0; }
+}
+
+/* Click ring — a hollow square that snaps outward from the click. It grows in
+   six visible jumps instead of easing smoothly, so the shockwave keeps the
+   artwork's stepped language. Two rings, half a beat apart, make one hit. */
+.hero-shock {
+    position: absolute;
+    z-index: 3;
+    width: 18px;
+    height: 18px;
+    margin: -9px 0 0 -9px;
+    border: 4px solid var(--brand-primary);
+    pointer-events: none;
+    animation: hero-shock 560ms steps(6, end) forwards;
+}
+
+.hero-shock--late {
+    border-color: rgba(255, 255, 255, 0.8);
+    animation-delay: 90ms;
+}
+
+
+@keyframes hero-shock {
+    from { transform: scale(0.4); opacity: 0.85; }
+    to   { transform: scale(5.4); opacity: 0; }
+}
+
+/* The figure answers a click with a short hop from the feet. It overrides the
+   hover lift for half a second, then hands the transform back to it. */
+.hero-image.is-hit {
+    animation: hero-hop 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes hero-hop {
+    0%   { transform: translateY(0) scale(1); }
+    28%  { transform: translateY(-10px) scale(1.03); }
+    55%  { transform: translateY(0) scale(0.99); }
+    78%  { transform: translateY(-3px) scale(1.008); }
+    100% { transform: none; }
+}
+
+/* The stage light flares with the hit and settles back into its breathing. */
+.hero-image.is-hit::before {
+    animation: hero-stage-flash 520ms steps(4, end);
+}
+
+@keyframes hero-stage-flash {
+    0%   { opacity: 0.82; }
+    35%  { opacity: 1; }
+    100% { opacity: 0.82; }
+}
+
+/* Greeting bubble — an 8-bit speech balloon in the artwork's own language:
+   square stepped corners, a hard 3px outline, a stepped tail and a stepped
+   pop-in. No radius and no blur anywhere, or it stops belonging to the pixel
+   character. The outline is the frame's own background showing through the
+   clipped inner fill, because clip-path cannot draw a border by itself. */
+.hero-bubble {
+    position: absolute;
+    z-index: 4;
+    /* Tucked over the top-right of the hair, so the tail lands on his head and
+       the balloon reads as coming from him rather than floating beside him. */
+    left: 66%;
+    bottom: 84%;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    /* The reveal is a plain class switch, not a transition: a transition never
+       advances while the browser is not compositing (background tab, minimised
+       window, the preview panel), and then the bubble simply never appears. The
+       pop is an animation layered on top, so the line is readable even if that
+       animation is held at its first frame. */
+    transition: opacity 0.18s steps(2, end),
+                visibility 0s linear 0.18s;
+    transform-origin: 18% 100%;
+    --bubble-line: #22cdda;
+    --bubble-fill: #14191c;
+    --bubble-ink: #eafcff;
+}
+
+.hero-bubble.is-shown {
+    opacity: 1;
+    visibility: visible;
+    transition: none;
+    animation: hero-bubble-pop 240ms steps(3, end);
+}
+
+@keyframes hero-bubble-pop {
+    from { transform: scale(0.84); }
+    to   { transform: none; }
+}
+
+body.light-mode .hero-bubble {
+    --bubble-line: #1f2428;
+    --bubble-fill: #fffdf7;
+    --bubble-ink: #1f2428;
+}
+
+.hero-bubble__frame {
+    display: block;
+    padding: 3px;
+    background: var(--bubble-line);
+    clip-path: polygon(
+        0 8px, 4px 8px, 4px 4px, 8px 4px, 8px 0,
+        calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px,
+        100% calc(100% - 8px), calc(100% - 4px) calc(100% - 8px), calc(100% - 4px) calc(100% - 4px), calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%,
+        8px 100%, 8px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 8px), 0 calc(100% - 8px)
+    );
+}
+
+.hero-bubble__text {
+    display: block;
+    padding: 0.55rem 0.85rem 0.5rem;
+    background: var(--bubble-fill);
+    color: var(--bubble-ink);
+    font-family: 'Chivo Mono Semi Bold', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    font-size: clamp(0.72rem, 0.9vw, 1rem);
+    line-height: 1.1;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    clip-path: polygon(
+        0 8px, 4px 8px, 4px 4px, 8px 4px, 8px 0,
+        calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px,
+        100% calc(100% - 8px), calc(100% - 4px) calc(100% - 8px), calc(100% - 4px) calc(100% - 4px), calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%,
+        8px 100%, 8px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 8px), 0 calc(100% - 8px)
+    );
+}
+
+/* The pixel the hero's palette keeps coming back to, marking the start of the
+   line the way a terminal prompt would. */
+.hero-bubble__text::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 8px;
+    vertical-align: 1px;
+    background: var(--brand-primary);
+}
+
+/* Stepped tail, dropping onto the character's hair. It is a sibling of the
+   clipped frame, not a child — the frame's clip-path would cut it off — and it
+   is drawn in two layers like the frame, because a solid dark tail vanished
+   against his own dark hair. Line on the outside, fill inside, so the outline
+   reads on hair and on the page alike. */
+.hero-bubble__tail {
+    position: absolute;
+    left: 20px;
+    top: 100%;
+    width: 27px;
+    height: 15px;
+    margin-top: -3px;
+    background: var(--bubble-line);
+    clip-path: polygon(0 0, 27px 0, 27px 3px, 24px 3px, 24px 6px, 15px 6px, 15px 9px, 9px 9px, 9px 12px, 3px 12px, 3px 15px, 0 15px);
+}
+
+.hero-bubble__tail-fill {
+    position: absolute;
+    inset: 3px;
+    background: var(--bubble-fill);
+    clip-path: polygon(0 0, 21px 0, 21px 3px, 12px 3px, 12px 6px, 6px 6px, 6px 9px, 0 9px);
+}
+
+/* Standing invitation at his raised hand: a pixel arrow with a tapping ring
+   and two quiet words. An arrow alone read as decoration, so the ring pulses
+   at its tip the way a fingertip would — that is the part that says "press
+   this". Kept low-contrast so it sits behind the title in the hierarchy, and
+   dismissed by the first click (js/hero-poses.js adds .is-done). */
+.hero-hint {
+    position: absolute;
+    z-index: 3;
+    left: calc(100% + 0.7rem);
+    /* Percentage, not rem: the figure is sized in vw/vh at the wider
+       breakpoints, so the hint has to travel with his hand, not the page. */
+    bottom: 36%;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    pointer-events: none;
+    opacity: 0.72;
+    font-family: 'Chivo Mono Semi Bold', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    font-size: clamp(0.66rem, 0.74vw, 0.8rem);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    animation: hero-hint-nudge 2.8s ease-in-out infinite;
+    transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+}
+
+.hero-hint__tap {
+    position: relative;
+    width: 12px;
+    height: 12px;
+    flex: none;
+}
+
+.hero-hint__arrow {
+    position: absolute;
+    inset: 0;
+    background: var(--ca-accent);
+    clip-path: polygon(0 50%, 45% 5%, 45% 30%, 100% 30%, 100% 70%, 45% 70%, 45% 95%);
+}
+
+/* Square, like every other pixel in the hero — never a circle. */
+.hero-hint__tap::after {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border: 2px solid var(--ca-accent);
+    opacity: 0;
+    animation: hero-hint-ring 2.8s ease-out infinite;
+}
+
+@keyframes hero-hint-ring {
+    0%, 40%  { transform: scale(0.45); opacity: 0; }
+    52%      { opacity: 0.75; }
+    88%, 100% { transform: scale(1.7); opacity: 0; }
+}
+
+.hero-hint.is-done {
+    opacity: 0;
+    visibility: hidden;
+}
+
+@keyframes hero-hint-nudge {
+    0%, 55%, 100% { transform: translateX(0); }
+    25%, 35%     { transform: translateX(-5px); }
+}
+
+/* The stacked layouts centre the figure with the page edge close by, so the
+   hint would be clipped instead of read. */
+@media (max-width: 767px) {
+    .hero-hint { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .hero-image,
     .hero-pose { transition: none; }
+    .hero-image:hover { transform: none; }
+    .hero-image::before { animation: none; }
+    .hero-image.is-hit { animation: none; }
+    .hero-spark,
+    .hero-shock { display: none; }
+    /* The greeting is content: it still appears, it just does not pop. */
+    .hero-bubble { transform: none; transition: none; }
+    .hero-bubble.is-shown { animation: none; }
+    .hero-hint { animation: none; }
+    .hero-hint__tap::after { animation: none; opacity: 0.5; transform: scale(1.1); }
 }
 
 .hero-text-container {
@@ -1546,7 +1864,7 @@ body.light-mode .nav__list-item a:hover {
         right: auto;
         /* Stacked below the title, so the viewport height gets a say: the
            figure keeps room to stand without pushing the hero far past the fold. */
-        width: min(19.5rem, 38vw, 42vh);
+        width: min(21.5rem, 38vw, 42vh);
         max-width: none;
         bottom: 0;
     }
