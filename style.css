@@ -254,8 +254,11 @@ body.light-mode .mobile-burger span {
     top: 0;
     left: 0;
     right: 0;
-    /* Matches the desktop nav's scrolled height by default */
-    height: calc(var(--nav-top-spacing) + 7rem);
+    /* Has to end exactly where the scrolled nav does. The nav is content-box,
+       so what it actually paints is 7rem of content + the top spacing as
+       padding + a 1px hairline. Matching only the content height left an 11px
+       band of sharp page showing under the bar's rounded bottom corners. */
+    height: calc((var(--nav-top-spacing) + 7rem) + var(--nav-top-spacing) + 1px);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     background: transparent;
@@ -274,7 +277,8 @@ body.nav-scrolled .nav-blur-strip {
 /* Mobile: match the mobile bar's height and slot below it (9980) */
 @media (max-width: 1049px) {
     .nav-blur-strip {
-        height: calc(var(--mobile-logo-top-spacing) + 3.5rem + 1rem);
+        /* Same arithmetic as the desktop rule, plus the mobile bar's hairline. */
+        height: calc(var(--mobile-logo-top-spacing) + 3.5rem + 1rem + 1px);
         z-index: 9700;
     }
 }
